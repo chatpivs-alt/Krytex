@@ -15,7 +15,6 @@
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 
     <script>
@@ -29,7 +28,6 @@
             measurementId: "G-1CF37QRQCP"
         };
         
-        // Inizializza tutto subito
         try {
             firebase.initializeApp(firebaseConfig);
             console.log("Firebase OK");
@@ -75,10 +73,6 @@
         .dropdown-menu { transform-origin: top right; transform: scale(0.95); opacity: 0; visibility: hidden; transition: all 0.2s ease-in-out; }
         .dropdown-menu.active { transform: scale(1); opacity: 1; visibility: visible; }
         .text-gradient-white { background: linear-gradient(to right, #ffffff, #9ca3af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .star-rating input { display: none; }
-        .star-rating label { cursor: pointer; color: #4b5563; transition: color 0.2s; }
-        .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #ffffff; }
-        .star-rating { direction: rtl; display: inline-flex; }
         
         /* SETTINGS TABS */
         .settings-tab-btn { color: #6b7280; border-bottom: 2px solid transparent; transition: all 0.3s; }
@@ -157,46 +151,6 @@
         </div>
     </main>
 
-    <section class="container mx-auto px-4 py-8 relative z-10 border-t border-white/5">
-        <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
-            <div>
-                <h2 class="font-display text-3xl font-bold tracking-tight mb-2">Verified <span class="text-gradient-white">Reviews</span></h2>
-                <div class="flex items-center gap-2 text-sm text-gray-400">
-                    <span class="flex text-white text-xs" id="avg-stars">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </span>
-                    <span id="avg-text">5.0/5 Average Rating</span>
-                </div>
-            </div>
-            <button onclick="toggleReviewForm()" class="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold transition">Write a Review</button>
-        </div>
-
-        <div id="review-form-container" class="hidden mb-10 animate-card-entry">
-            <div class="glass-panel p-6 rounded-xl max-w-2xl border border-white/10">
-                <h4 class="font-bold text-white mb-4">Share your experience</h4>
-                <form onsubmit="submitReview(event)" class="space-y-4">
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs text-gray-400 uppercase">Rating</label>
-                        <div class="star-rating self-start text-xl">
-                            <input type="radio" id="star5" name="rating" value="5" checked /><label for="star5"><i class="fa-solid fa-star"></i></label>
-                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4"><i class="fa-solid fa-star"></i></label>
-                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3"><i class="fa-solid fa-star"></i></label>
-                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2"><i class="fa-solid fa-star"></i></label>
-                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1"><i class="fa-solid fa-star"></i></label>
-                        </div>
-                    </div>
-                    <div><label class="text-xs text-gray-400 uppercase">Comment</label><textarea id="review-text" required placeholder="Tell us about your purchase..." class="input-elite w-full p-3 rounded-lg h-24 text-sm mt-1"></textarea></div>
-                    <button type="submit" class="btn-elite w-full py-2 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition">Post Review</button>
-                </form>
-            </div>
-        </div>
-        
-        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        <div id="show-more-container" class="text-center mt-8 hidden">
-            <button onclick="showAllReviews()" class="px-6 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full text-sm font-bold transition">Show More Reviews</button>
-        </div>
-    </section>
-
     <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
         <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Common questions about our services and delivery.</p></div>
         <div class="max-w-3xl mx-auto space-y-4">
@@ -222,8 +176,23 @@
 
     <footer class="border-t border-white/5 bg-black/40 backdrop-blur-lg mt-auto">
         <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"><span class="font-display font-bold tracking-tight">KRYTEX<span class="text-white">.</span></span><span class="text-sm text-gray-600">© 2025</span></div>
-            <div class="flex gap-6"><a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="text-gray-500 hover:text-[#5865F2] transition-colors"><i class="fa-brands fa-discord text-xl"></i></a></div>
+            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                <span class="font-display font-bold tracking-tight">KRYTEX<span class="text-white">.</span></span>
+                <span class="text-sm text-gray-600">© 2025</span>
+            </div>
+
+            <div class="flex items-center gap-4 text-gray-500 opacity-60">
+                <i class="fa-brands fa-cc-visa text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-mastercard text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-paypal text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-apple-pay text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-google-pay text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-amazon-pay text-xl hover:text-white transition-colors"></i>
+            </div>
+
+            <div class="flex gap-6">
+                <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="text-gray-500 hover:text-[#5865F2] transition-colors"><i class="fa-brands fa-discord text-xl"></i></a>
+            </div>
         </div>
     </footer>
 
@@ -235,15 +204,19 @@
                     <i class="fa-solid fa-credit-card text-2xl text-white"></i>
                 </div>
                 <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
+                
                 <div class="text-left text-sm text-gray-400 space-y-3 mb-6">
                     <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">secure payment</span>.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
                 </div>
+
                 <div class="w-full h-px bg-white/10 mb-4"></div>
+
                 <p class="text-gray-500 text-xs mb-6 flex items-center justify-center gap-2">
                     <i class="fa-solid fa-shield-halved"></i> Secure payment with Stripe
                 </p>
+
                 <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
             </div>
         </div>
@@ -391,7 +364,6 @@
 
     <script>
         const auth = firebase.auth();
-        const db = firebase.firestore();
 
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
@@ -419,15 +391,14 @@
         }
 
         /* --- STATE --- */
+        const STORAGE_KEY_ORDERS = 'krytex_orders';
         let currentUser = null;
         let authMode = 'login';
         let currentFilter = 'all';
         let currentSearch = '';
-        let allReviews = [];
 
         const WEBHOOK_URL = "https://discord.com/api/webhooks/1462117907176882420/vkCufFRgwmd5iYaH7-gDIlZwcOcCc9s5V3yNPyqBHI9ui8H_xeHnkkaf1tYFEw1LuswZ";
         const DISCORD_INVITE = "https://discord.gg/t3GTH2SnJH";
-        const STORAGE_KEY_ORDERS = 'krytex_orders';
 
         const products = [
             { id: 1, category: 'abbonamenti', name: 'Spotify Premium 12M', price: 25.00, icon: 'fa-brands fa-spotify', desc: 'Abbonamento 12 Mesi', link: 'https://buy.stripe.com/dRmfZh6k41e03F35Ce1ZS0h' },
@@ -550,10 +521,8 @@
             document.querySelectorAll('.settings-tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.settings-content').forEach(content => content.classList.add('hidden'));
             document.querySelectorAll('.settings-content').forEach(content => content.classList.remove('active'));
-            
             const activeBtn = Array.from(document.querySelectorAll('.settings-tab-btn')).find(b => b.getAttribute('onclick').includes(tabName));
             if(activeBtn) activeBtn.classList.add('active');
-
             const target = document.getElementById(`tab-${tabName}`);
             target.classList.remove('hidden');
             target.classList.add('active');
@@ -662,6 +631,7 @@
                 document.getElementById('auth-username').required = true;
             } 
         }
+        function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); switchTab('general'); renderOrdersHistory(); }
 
         function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
         function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
@@ -750,88 +720,6 @@
 
         function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
 
-        /* --- FIREBASE REVIEWS LOGIC --- */
-        // Load reviews
-        function initReviews() {
-            db.collection("reviews").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
-                allReviews = snapshot.docs.map(doc => doc.data());
-                updateAverageRating(allReviews);
-                renderReviewsList();
-            });
-        }
-
-        function updateAverageRating(reviews) {
-            if (reviews.length === 0) return;
-            const total = reviews.reduce((acc, curr) => acc + curr.rating, 0);
-            const avg = (total / reviews.length).toFixed(1);
-            
-            // Generate Stars HTML
-            let starsHtml = '';
-            for(let i=1; i<=5; i++) {
-                if(i <= Math.round(avg)) starsHtml += '<i class="fa-solid fa-star"></i>';
-                else starsHtml += '<i class="fa-regular fa-star"></i>';
-            }
-            
-            document.getElementById('avg-stars').innerHTML = starsHtml;
-            document.getElementById('avg-text').innerText = `${avg}/5 Average Rating (${reviews.length} reviews)`;
-        }
-
-        function renderReviewsList() {
-            const grid = document.getElementById('reviews-grid');
-            if(!grid) return;
-            grid.innerHTML = '';
-            
-            // Logic to show limit
-            const reviewsToShow = allReviews.length > 0 ? allReviews : [];
-            const showLimit = 6;
-            const isShowingAll = document.getElementById('show-more-container').classList.contains('showing-all');
-            const visibleReviews = isShowingAll ? reviewsToShow : reviewsToShow.slice(0, showLimit);
-
-            visibleReviews.forEach(r => {
-                const stars = Array(5).fill(0).map((_, i) => i < r.rating ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join('');
-                const el = document.createElement('div');
-                el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3 animate-card-entry';
-                el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs uppercase">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">Verified</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`;
-                grid.appendChild(el);
-            });
-
-            const btnContainer = document.getElementById('show-more-container');
-            if (reviewsToShow.length > showLimit && !isShowingAll) {
-                btnContainer.classList.remove('hidden');
-            } else {
-                btnContainer.classList.add('hidden');
-            }
-        }
-
-        function showAllReviews() {
-            document.getElementById('show-more-container').classList.add('showing-all');
-            renderReviewsList();
-        }
-
-        function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
-        
-        function submitReview(e) {
-            e.preventDefault();
-            const text = document.getElementById('review-text').value;
-            const ratingInput = document.querySelector('input[name="rating"]:checked');
-            if(!ratingInput) { showToast('Please select a star rating', 'error'); return; }
-            
-            const userName = currentUser.displayName || currentUser.email.split('@')[0];
-            
-            db.collection("reviews").add({
-                name: userName,
-                rating: parseInt(ratingInput.value),
-                text: text,
-                timestamp: firebase.firestore.FieldValue.serverTimestamp()
-            }).then(() => {
-                document.getElementById('review-text').value = '';
-                document.getElementById('review-form-container').classList.add('hidden');
-                showToast('Review submitted successfully!');
-            }).catch((error) => {
-                showToast("Error: " + error.message, "error");
-            });
-        }
-
         const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width, height, particles = [];
         function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
         class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * -height; this.size = Math.random() * 1.5 + 0.5; this.speed = Math.random() * 1.5 + 0.2; this.opacity = Math.random() * 0.3 + 0.1; } update() { this.y += this.speed; if (this.y > height) this.reset(); } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
@@ -839,9 +727,8 @@
         function animate() { ctx.clearRect(0, 0, width, height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
         window.addEventListener('resize', () => { resize(); initParticles(); });
         
-        // INIT
         window.addEventListener('DOMContentLoaded', () => {
-            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo(); initReviews();
+            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
             if(btnAll) { btnAll.classList.remove('bg-white/5', 'text-gray-300'); btnAll.classList.add('bg-white', 'text-black'); }
         });
