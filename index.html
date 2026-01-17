@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krytex | Digital Goods</title>
+    <title>Nexora | Digital Goods</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 
     <script>
         tailwind.config = {
@@ -63,7 +67,6 @@
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.reload()">
                 <img src="cropped_circle_image.png" alt="Krytex Logo" class="w-10 h-10 rounded-full shadow-lg shadow-white/10 group-hover:scale-105 transition-transform object-cover">
-                
                 <div class="flex flex-col">
                     <span class="font-display font-bold text-xl tracking-tight leading-none text-white">KRYTEX<span class="text-gray-400">.</span></span>
                     <span class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium group-hover:text-white transition-colors">Digital Store</span>
@@ -169,6 +172,7 @@
                 </div>
             </div>
         </div>
+        
         <div class="text-center mt-12 flex flex-col items-center gap-3">
             <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="inline-flex items-center gap-3 bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(88,101,242,0.3)] hover:shadow-[0_0_30px_rgba(88,101,242,0.5)] transform hover:-translate-y-1">
                 <i class="fa-brands fa-discord text-xl"></i>
@@ -270,6 +274,21 @@
     </div>
 
     <script>
+        /* --- CONFIGURAZIONE FIREBASE --- */
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
+            authDomain: "krytex-b0f40.firebaseapp.com",
+            projectId: "krytex-b0f40",
+            storageBucket: "krytex-b0f40.firebasestorage.app",
+            messagingSenderId: "750278159347",
+            appId: "1:750278159347:web:6179c52cf0ffa7c5578086",
+            measurementId: "G-1CF37QRQCP"
+        };
+
+        // Inizializzazione Firebase
+        firebase.initializeApp(firebaseConfig);
+        const analytics = firebase.analytics ? firebase.analytics() : null;
+
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -296,9 +315,7 @@
         }
 
         /* --- STATE --- */
-        const STORAGE_KEY_USERS = 'lunar_users';
-        const STORAGE_KEY_CURRENT = 'lunar_current_user';
-        const STORAGE_KEY_REVIEWS = 'lunar_reviews';
+        const STORAGE_KEY_REVIEWS = 'nexora_reviews';
         let currentUser = null;
         let authMode = 'login';
         let currentFilter = 'all';
@@ -331,70 +348,74 @@
             { id: 19, category: 'crediti', name: '22000 Robux', price: 0, icon: 'fa-solid fa-cube', desc: 'SOLD OUT', soldOut: true }
         ];
 
-        /* --- AUTH --- */
-        function initAuth() {
-            const storedUser = localStorage.getItem(STORAGE_KEY_CURRENT);
-            if (storedUser) { currentUser = JSON.parse(storedUser); }
-            updateAuthUI();
-        }
-        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]'); }
-        function saveUser(user) {
-            const users = getUsers();
-            users.push(user);
-            localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
-        }
+        /* --- FIREBASE AUTHENTICATION --- */
+        // Osserva i cambiamenti di stato (Login/Logout automatico e persistente)
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user; // Salva l'oggetto user di Firebase
+                updateAuthUI();
+            } else {
+                currentUser = null;
+                updateAuthUI();
+            }
+        });
+
         function handleAuth(e) {
             e.preventDefault();
+            
             const email = document.getElementById('auth-email').value;
             const pass = document.getElementById('auth-pass').value;
             const errorEl = document.getElementById('auth-error');
             const btn = e.target.querySelector('button');
+            
             errorEl.classList.add('hidden');
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
-            setTimeout(() => {
-                if (authMode === 'register') {
-                    const users = getUsers();
-                    if (users.find(u => u.email === email)) {
-                        errorEl.innerText = 'Email already exists!';
+
+            if (authMode === 'register') {
+                firebase.auth().createUserWithEmailAndPassword(email, pass)
+                    .then((userCredential) => {
+                        showToast('Welcome to Nexora!');
+                        closeAuthModal();
+                        btn.innerHTML = 'Register Now';
+                    })
+                    .catch((error) => {
+                        errorEl.innerText = error.message;
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Register Now';
-                        return;
-                    }
-                    const newUser = { email, password: pass, joined: new Date().toISOString() };
-                    saveUser(newUser);
-                    currentUser = newUser;
-                    localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentUser));
-                    showToast('Welcome to Krytex!');
-                } else {
-                    const users = getUsers();
-                    const user = users.find(u => u.email === email && u.password === pass);
-                    if (!user) {
-                        errorEl.innerText = 'Invalid email or password.';
+                    });
+            } else {
+                firebase.auth().signInWithEmailAndPassword(email, pass)
+                    .then((userCredential) => {
+                        showToast('Successfully logged in.');
+                        closeAuthModal();
+                        btn.innerHTML = 'Sign In';
+                    })
+                    .catch((error) => {
+                        errorEl.innerText = "Invalid email or password.";
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Sign In';
-                        return;
-                    }
-                    currentUser = user;
-                    localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentUser));
-                    showToast('Successfully logged in.');
-                }
-                updateAuthUI();
-                closeAuthModal();
-                btn.innerHTML = authMode === 'login' ? 'Sign In' : 'Register Now';
-            }, 800);
+                    });
+            }
         }
+
         function logout() {
-            localStorage.removeItem(STORAGE_KEY_CURRENT);
-            currentUser = null;
-            document.getElementById('settings-modal').classList.add('hidden');
-            updateAuthUI();
-            showToast('Logged out successfully.');
+            firebase.auth().signOut().then(() => {
+                document.getElementById('settings-modal').classList.add('hidden');
+                showToast('Logged out successfully.');
+            }).catch((error) => {
+                console.error(error);
+            });
         }
+
         function updateAuthUI() {
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const initial = currentUser.email.charAt(0).toUpperCase();
-                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${currentUser.email.split('@')[0]}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${currentUser.email}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
+                // Usa l'email di Firebase
+                const displayEmail = currentUser.email;
+                const displayName = displayEmail.split('@')[0];
+
+                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
             } else {
                 container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
             }
