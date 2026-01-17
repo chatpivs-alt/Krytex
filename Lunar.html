@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Digital Goods</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { bg: '#09090b', surface: '#18181b', border: '#27272a', primary: '#ffffff', glow: '#e2e8f0', paypal: '#0070ba' }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #ffffff; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.6; }
+        .glass-panel { background: rgba(24, 24, 27, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-card { background: rgba(20, 20, 23, 0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card:hover { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.5); transform: translateY(-4px); box-shadow: 0 10px 40px -10px rgba(255, 255, 255, 0.1); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 10px; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .animate-card-entry { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column-reverse; gap: 10px; }
+        .toast { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); color: black; padding: 12px 20px; border-radius: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px -5px rgba(255, 255, 255, 0.2); transform: translateX(100%); animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 3s; max-width: 300px; }
+        @keyframes slideIn { to { transform: translateX(0); } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateX(10px); } }
+        .btn-elite { position: relative; overflow: hidden; transition: all 0.3s; }
+        .btn-elite::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .btn-elite:hover::after { left: 100%; }
+        .input-elite { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); color: white; transition: all 0.3s; }
+        .input-elite:focus { background: rgba(255, 255, 255, 0.05); border-color: #ffffff; outline: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1); }
+        .dropdown-menu { transform-origin: top right; transform: scale(0.95); opacity: 0; visibility: hidden; transition: all 0.2s ease-in-out; }
+        .dropdown-menu.active { transform: scale(1); opacity: 1; visibility: visible; }
+        .text-gradient-white { background: linear-gradient(to right, #ffffff, #9ca3af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .star-rating input { display: none; }
+        .star-rating label { cursor: pointer; color: #4b5563; transition: color 0.2s; }
+        .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #ffffff; }
+        .star-rating { direction: rtl; display: inline-flex; }
+    </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col selection:bg-white/30 selection:text-white">
+
+    <div id="canvas-container"><canvas id="snowCanvas"></canvas></div>
+    <div id="toast-container"></div>
+
+    <nav class="sticky top-0 z-50 glass-panel border-b-0 border-b-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.reload()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white to-gray-800 flex items-center justify-center shadow-lg shadow-white/10 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-moon text-black text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-tight leading-none text-white">NEXORA<span class="text-gray-400">.</span></span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium group-hover:text-white transition-colors">Digital Store</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div id="auth-container" class="relative"></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-24 pb-8 text-center px-4 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-white/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="container mx-auto relative z-10 max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                <span class="text-xs font-medium text-gray-300 tracking-wide uppercase">System Operational</span>
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">Beyond Limits.<br><span class="text-gradient-white">Nexora Delivery.</span></h1>
+            
+            <div class="relative max-w-md mx-auto mb-10 group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-gray-500 group-focus-within:text-white transition-colors"></i>
+                </div>
+                <input type="text" id="searchInput" placeholder="Search for products..." oninput="handleSearch(this.value)" class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-white/50 focus:bg-white/10 transition-all shadow-lg backdrop-blur-sm">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-12">
+                <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">Instant Delivery</p><p class="text-[10px] text-gray-500">Via Stripe</p></div>
+                </div>
+                <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">Secure Payment</p><p class="text-[10px] text-gray-500">Stripe SSL</p></div>
+                </div>
+                <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-headset"></i></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">24/7 Support</p><p class="text-[10px] text-gray-500">Discord Assistance</p></div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3" id="category-filters">
+                <button onclick="filterProducts('all')" class="category-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">All</button>
+                <button onclick="filterProducts('abbonamenti')" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Subscriptions</button>
+                <button onclick="filterProducts('crediti')" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Credits & Coins</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 pb-12">
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="no-results" class="hidden text-center py-12">
+            <i class="fa-solid fa-magnifying-glass text-4xl text-gray-700 mb-4"></i>
+            <p class="text-gray-500">No products found matching your search.</p>
+        </div>
+    </main>
+
+    <section class="container mx-auto px-4 py-8 relative z-10 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+            <div>
+                <h2 class="font-display text-3xl font-bold tracking-tight mb-2">Verified <span class="text-gradient-white">Reviews</span></h2>
+                <div class="flex items-center gap-2 text-sm text-gray-400">
+                    <span class="flex text-white text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                    <span>4.9/5 Average Rating</span>
+                </div>
+            </div>
+            <button onclick="toggleReviewForm()" class="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold transition">Write a Review</button>
+        </div>
+
+        <div id="review-form-container" class="hidden mb-10 animate-card-entry">
+            <div class="glass-panel p-6 rounded-xl max-w-2xl border border-white/10">
+                <h4 class="font-bold text-white mb-4">Share your experience</h4>
+                <form onsubmit="submitReview(event)" class="space-y-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-gray-400 uppercase">Rating</label>
+                        <div class="star-rating self-start text-xl">
+                            <input type="radio" id="star5" name="rating" value="5" /><label for="star5"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1"><i class="fa-solid fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div><label class="text-xs text-gray-400 uppercase">Comment</label><textarea id="review-text" required placeholder="Tell us about your purchase..." class="input-elite w-full p-3 rounded-lg h-24 text-sm mt-1"></textarea></div>
+                    <button type="submit" class="btn-elite w-full py-2 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition">Post Review</button>
+                </form>
+            </div>
+        </div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
+        <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Common questions about our services and delivery.</p></div>
+        <div class="max-w-3xl mx-auto space-y-4">
+            <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
+                <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors">How do I receive my product?</span>
+                    <i class="fa-solid fa-chevron-down text-gray-500 group-hover:text-white transition-all duration-300 transform"></i>
+                </button>
+                <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out text-gray-400 bg-black/20">
+                    <div class="pb-5 pt-1 text-sm leading-relaxed">Most products are delivered instantly via Stripe email confirmation or our Discord ticket system.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12 flex flex-col items-center gap-3">
+            <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="inline-flex items-center gap-3 bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(88,101,242,0.3)] hover:shadow-[0_0_30px_rgba(88,101,242,0.5)] transform hover:-translate-y-1">
+                <i class="fa-brands fa-discord text-xl"></i>
+                <span>Join Support Server</span>
+            </a>
+            <p class="text-gray-500 text-sm">Need personalized help? Open a ticket instantly.</p>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 bg-black/40 backdrop-blur-lg mt-auto">
+        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"><span class="font-display font-bold tracking-tight">NEXORA<span class="text-white">.</span></span><span class="text-sm text-gray-600">© 2025</span></div>
+            <div class="flex gap-6"><a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="text-gray-500 hover:text-[#5865F2] transition-colors"><i class="fa-brands fa-discord text-xl"></i></a></div>
+        </div>
+    </footer>
+
+    <div id="info-modal" class="fixed inset-0 z-[130] hidden flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md" onclick="document.getElementById('info-modal').classList.add('hidden')"></div>
+        <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative animate-card-entry">
+            <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center">
+                <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6"><i class="fa-solid fa-credit-card text-2xl text-white"></i></div>
+                <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
+                <div class="text-left text-sm text-gray-400 space-y-3 mb-8">
+                    <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
+                    <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">Stripe</span> for secure payment.</p>
+                    <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
+                </div>
+                <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="payment-wait-modal" class="fixed inset-0 z-[140] hidden flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-black/90 backdrop-blur-xl"></div>
+        <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative animate-card-entry border border-white/20 shadow-2xl shadow-white/10">
+            <button onclick="closePaymentWaitModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition z-50 p-2">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+
+            <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center relative overflow-hidden">
+                <h3 class="font-display text-2xl font-bold text-white mb-2">Preparazione Ordine</h3>
+                <div class="bg-white/5 rounded-lg p-4 mb-6 border border-white/10">
+                    <p class="text-white font-bold text-lg" id="modal-product-name">Nome Prodotto</p>
+                    <p class="text-gray-400 text-sm" id="modal-product-price">0.00€</p>
+                </div>
+
+                <div class="text-left bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 mb-6">
+                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:
+                    </p>
+                    <ol class="text-xs text-gray-300 space-y-2 list-decimal pl-4">
+                        <li>Verrai reindirizzato al pagamento sicuro <b>Stripe</b>.</li>
+                        <li>Dopo aver pagato, fai uno <b>screenshot</b> della ricevuta.</li>
+                        <li>Entra nel nostro <b>Discord</b> e apri un Ticket.</li>
+                        <li>Invia lo screen per riscattare il prodotto.</li>
+                    </ol>
+                </div>
+
+                <div class="mb-6">
+                    <div class="text-4xl font-display font-bold text-white animate-pulse" id="countdown-timer">20</div>
+                    <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Secondi rimanenti</p>
+                </div>
+
+                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                    <span>Attendere...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeAuthModal()"></div>
+        <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative transform scale-95 opacity-0 transition-all duration-300" id="auth-content">
+            <div class="bg-[#09090b] rounded-xl p-8 border border-white/5">
+                <div class="text-center mb-8"><h2 class="font-display text-2xl font-bold text-white mb-2" id="auth-title">Welcome Back</h2><p class="text-gray-500 text-sm" id="auth-subtitle">Login to review products</p></div>
+                <div id="auth-error" class="hidden bg-white/10 border border-white/20 text-white text-xs p-3 rounded-lg mb-4 text-center"></div>
+                <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
+                    <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Email</label><div class="relative"><i class="fa-regular fa-envelope absolute left-3 top-3 text-gray-500"></i><input type="email" id="auth-email" required placeholder="user@example.com" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
+                    <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i><input type="password" id="auth-pass" required placeholder="••••••••" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
+                    <button type="submit" class="btn-elite w-full bg-white hover:bg-gray-200 text-black font-bold py-3 rounded-lg transition-colors mt-6"><span id="auth-btn-text">Sign In</span></button>
+                </form>
+                <div class="mt-6 text-center text-sm text-gray-500"><span id="auth-switch-text">Don't have an account?</span><button onclick="toggleAuthMode()" class="text-white hover:text-gray-300 font-medium ml-1" id="auth-switch-btn">Register</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4">
+        <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md" onclick="document.getElementById('settings-modal').classList.add('hidden')"></div>
+        <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative">
+            <div class="bg-[#09090b] rounded-xl p-8 border border-white/5">
+                <h2 class="font-display text-2xl font-bold text-white mb-6">Account Settings</h2>
+                <div class="space-y-4">
+                    <div class="p-4 bg-white/5 rounded-lg border border-white/5"><p class="text-xs text-gray-500 uppercase">Logged in as</p><p class="text-white font-mono" id="settings-email">user@email.com</p></div>
+                    <button onclick="logout()" class="w-full py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-center gap-2"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                    <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="w-full py-2 text-gray-500 hover:text-white text-sm">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- UTILS --- */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            let icon = type === 'success' ? '<i class="fa-solid fa-check-circle text-white"></i>' : '<i class="fa-solid fa-circle-exclamation text-red-500"></i>';
+            toast.innerHTML = `${icon} <span class="text-sm font-medium">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 3300);
+        }
+
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+                icon.classList.remove('text-white');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+                icon.classList.add('text-white');
+            }
+        }
+
+        /* --- STATE --- */
+        const STORAGE_KEY_USERS = 'lunar_users';
+        const STORAGE_KEY_CURRENT = 'lunar_current_user';
+        const STORAGE_KEY_REVIEWS = 'lunar_reviews';
+        let currentUser = null;
+        let authMode = 'login';
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // CONFIGURATION
+        const WEBHOOK_URL = "https://discord.com/api/webhooks/1462117907176882420/vkCufFRgwmd5iYaH7-gDIlZwcOcCc9s5V3yNPyqBHI9ui8H_xeHnkkaf1tYFEw1LuswZ";
+        const DISCORD_INVITE = "https://discord.gg/t3GTH2SnJH";
+
+        // PRODUCTS DATA
+        const products = [
+            { id: 1, category: 'abbonamenti', name: 'Spotify Premium 12M', price: 25.00, icon: 'fa-brands fa-spotify', desc: 'Abbonamento 12 Mesi', link: 'https://buy.stripe.com/dRmfZh6k41e03F35Ce1ZS0h' },
+            { id: 2, category: 'abbonamenti', name: 'ChatGPT Go 1Y', price: 4.50, icon: 'fa-solid fa-robot', desc: 'Account Privato', link: 'https://buy.stripe.com/00w3cv4bW4qc3F35Ce1ZS0g' },
+            { id: 3, category: 'abbonamenti', name: 'ChatGPT Plus 9M', price: 8.00, icon: 'fa-solid fa-brain', desc: 'Account Privato', link: 'https://buy.stripe.com/fZu4gzaAkaOAdfDc0C1ZS0f' },
+            { id: 4, category: 'abbonamenti', name: 'Netflix 4K 12M', price: 27.30, icon: 'fa-solid fa-play', desc: 'Account Privato', link: 'https://buy.stripe.com/3cI3cv9wge0M2AZfcO1ZS0e' },
+            { id: 5, category: 'abbonamenti', name: 'Adobe Creative Cloud', price: 20.00, icon: 'fa-solid fa-image', desc: '3 Mesi', link: 'https://buy.stripe.com/14A28r9wg6yk2AZfcO1ZS0d' },
+            { id: 6, category: 'abbonamenti', name: 'Discord 1 Month', price: 4.00, icon: 'fa-brands fa-discord', desc: 'Abbonamento', link: 'https://buy.stripe.com/00waEX7o85ug4J72q21ZS0c' },
+            { id: 7, category: 'abbonamenti', name: 'Discord 3 Months', price: 5.10, icon: 'fa-brands fa-discord', desc: 'Abbonamento', link: 'https://buy.stripe.com/eVqeVdcIsg8Ua3r8Oq1ZS0b' },
+            { id: 8, category: 'abbonamenti', name: 'Nitro Classic 1Y', price: 27.00, icon: 'fa-brands fa-discord', desc: 'Discord Annuale', link: 'https://buy.stripe.com/bJedR98sc9Kwb7v7Km1ZS0a' },
+            { id: 9, category: 'abbonamenti', name: 'Amazon Prime 1M', price: 2.50, icon: 'fa-brands fa-amazon', desc: '1 Mese', link: 'https://buy.stripe.com/6oU9AT23O6yk6Rf8Oq1ZS09' },
+            { id: 10, category: 'abbonamenti', name: 'Amazon Prime 6M', price: 8.00, icon: 'fa-brands fa-amazon', desc: '6 Mesi', link: 'https://buy.stripe.com/9B67sLdMw6yk8ZnggS1ZS08' },
+            { id: 11, category: 'abbonamenti', name: 'Amazon Prime 1Y', price: 13.20, icon: 'fa-brands fa-amazon', desc: '1 Anno', link: 'https://buy.stripe.com/8x2fZh9wg4qcejHggS1ZS07' },
+            { id: 12, category: 'crediti', name: 'FC 26 PC Monete', price: 0, icon: 'fa-regular fa-futbol', desc: 'SOLD OUT', soldOut: true },
+            { id: 13, category: 'crediti', name: '400 Robux', price: 2.20, icon: 'fa-solid fa-cube', desc: 'Roblox Credit', link: 'https://buy.stripe.com/00w8wP6k4g8U7Vj5Ce1ZS06' },
+            { id: 14, category: 'crediti', name: '800 Robux', price: 4.80, icon: 'fa-solid fa-cube', desc: 'Roblox Credit', link: 'https://buy.stripe.com/5kQ3cvgYI3m8a3r7Km1ZS05' },
+            { id: 15, category: 'crediti', name: '1700 Robux', price: 0, icon: 'fa-solid fa-cube', desc: 'SOLD OUT', soldOut: true },
+            { id: 16, category: 'crediti', name: '3400 Robux', price: 17.90, icon: 'fa-solid fa-cube', desc: 'Roblox Credit', link: 'https://buy.stripe.com/fZu00j0ZKf4Q6RfaWy1ZS04' },
+            { id: 17, category: 'crediti', name: '7000 Robux', price: 34.00, icon: 'fa-solid fa-cube', desc: 'Roblox Credit', link: 'https://buy.stripe.com/bJecN5fUE6ykb7vc0C1ZS03' },
+            { id: 18, category: 'crediti', name: '10000 Robux', price: 41.00, icon: 'fa-solid fa-cube', desc: 'Roblox Credit', link: 'https://buy.stripe.com/eVqcN5eQA5ug4J73u61ZS02' },
+            { id: 19, category: 'crediti', name: '22000 Robux', price: 0, icon: 'fa-solid fa-cube', desc: 'SOLD OUT', soldOut: true }
+        ];
+
+        /* --- AUTH --- */
+        function initAuth() {
+            const storedUser = localStorage.getItem(STORAGE_KEY_CURRENT);
+            if (storedUser) { currentUser = JSON.parse(storedUser); }
+            updateAuthUI();
+        }
+        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]'); }
+        function saveUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+        }
+        function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const pass = document.getElementById('auth-pass').value;
+            const errorEl = document.getElementById('auth-error');
+            const btn = e.target.querySelector('button');
+            errorEl.classList.add('hidden');
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
+            setTimeout(() => {
+                if (authMode === 'register') {
+                    const users = getUsers();
+                    if (users.find(u => u.email === email)) {
+                        errorEl.innerText = 'Email already exists!';
+                        errorEl.classList.remove('hidden');
+                        btn.innerHTML = 'Register Now';
+                        return;
+                    }
+                    const newUser = { email, password: pass, joined: new Date().toISOString() };
+                    saveUser(newUser);
+                    currentUser = newUser;
+                    localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentUser));
+                    showToast('Welcome to Nexora!');
+                } else {
+                    const users = getUsers();
+                    const user = users.find(u => u.email === email && u.password === pass);
+                    if (!user) {
+                        errorEl.innerText = 'Invalid email or password.';
+                        errorEl.classList.remove('hidden');
+                        btn.innerHTML = 'Sign In';
+                        return;
+                    }
+                    currentUser = user;
+                    localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentUser));
+                    showToast('Successfully logged in.');
+                }
+                updateAuthUI();
+                closeAuthModal();
+                btn.innerHTML = authMode === 'login' ? 'Sign In' : 'Register Now';
+            }, 800);
+        }
+        function logout() {
+            localStorage.removeItem(STORAGE_KEY_CURRENT);
+            currentUser = null;
+            document.getElementById('settings-modal').classList.add('hidden');
+            updateAuthUI();
+            showToast('Logged out successfully.');
+        }
+        function updateAuthUI() {
+            const container = document.getElementById('auth-container');
+            if (currentUser) {
+                const initial = currentUser.email.charAt(0).toUpperCase();
+                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${currentUser.email.split('@')[0]}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${currentUser.email}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
+            } else {
+                container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
+            }
+        }
+        function toggleUserDropdown() { const dd = document.getElementById('user-dropdown'); if(dd) dd.classList.toggle('active'); }
+        document.addEventListener('click', function(event) { const container = document.getElementById('auth-container'); if (container && !container.contains(event.target)) { const dd = document.getElementById('user-dropdown'); if(dd) dd.classList.remove('active'); } });
+        function openLoginModal() { authMode = 'login'; document.getElementById('auth-title').innerText = 'Welcome Back'; document.getElementById('auth-btn-text').innerText = 'Sign In'; document.getElementById('auth-switch-text').innerText = "Don't have an account?"; document.getElementById('auth-switch-btn').innerText = 'Register'; document.getElementById('auth-error').classList.add('hidden'); const modal = document.getElementById('auth-modal'); const content = document.getElementById('auth-content'); modal.classList.remove('hidden'); setTimeout(() => { content.classList.remove('opacity-0', 'scale-95'); content.classList.add('opacity-100', 'scale-100'); }, 50); }
+        function closeAuthModal() { const modal = document.getElementById('auth-modal'); const content = document.getElementById('auth-content'); content.classList.remove('opacity-100', 'scale-100'); content.classList.add('opacity-0', 'scale-95'); setTimeout(() => modal.classList.add('hidden'), 300); }
+        function toggleAuthMode() { authMode = authMode === 'login' ? 'register' : 'login'; document.getElementById('auth-error').classList.add('hidden'); if (authMode === 'login') { document.getElementById('auth-title').innerText = 'Welcome Back'; document.getElementById('auth-btn-text').innerText = 'Sign In'; document.getElementById('auth-switch-text').innerText = "Don't have an account?"; document.getElementById('auth-switch-btn').innerText = 'Register'; } else { document.getElementById('auth-title').innerText = 'Create Account'; document.getElementById('auth-btn-text').innerText = 'Register Now'; document.getElementById('auth-switch-text').innerText = "Already have an account?"; document.getElementById('auth-switch-btn').innerText = 'Login'; } }
+        function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); }
+
+        /* --- SHOP LOGIC --- */
+        function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
+        function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
+        
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            if(!grid) return;
+            grid.innerHTML = '';
+            const filteredProducts = products.filter(p => { const matchesCategory = currentFilter === 'all' || p.category === currentFilter; const matchesSearch = p.name.toLowerCase().includes(currentSearch) || (p.desc && p.desc.toLowerCase().includes(currentSearch)); return matchesCategory && matchesSearch; });
+            if (filteredProducts.length === 0) { noResults.classList.remove('hidden'); } else { noResults.classList.add('hidden'); }
+            filteredProducts.forEach((product, idx) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-5 flex flex-col relative group overflow-hidden animate-card-entry';
+                if(currentSearch === '') card.style.animationDelay = `${idx * 50}ms`;
+                let accentGradient = 'from-gray-700 to-black';
+                if(product.category === 'crediti') accentGradient = 'from-gray-600/20 to-gray-900/5';
+                if(product.category === 'abbonamenti') accentGradient = 'from-gray-500/20 to-gray-900/5';
+                let priceDisplay, buttonDisplay;
+                if (product.soldOut) {
+                    priceDisplay = `<span class="font-display font-bold text-xl text-red-600 tracking-tight">SOLD OUT</span>`;
+                    buttonDisplay = `<button disabled class="w-8 h-8 rounded-full bg-white/10 text-gray-500 cursor-not-allowed flex items-center justify-center"><i class="fa-solid fa-ban text-xs"></i></button>`;
+                } else {
+                    priceDisplay = `<span class="font-display font-bold text-xl text-white tracking-tight">${product.price.toFixed(2)}€</span>`;
+                    buttonDisplay = `<button onclick="openPaymentWaitModal('${product.link}', '${product.name}', '${product.price}')" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200 transition-all transform hover:scale-110 shadow-lg relative overflow-hidden"><i class="fa-solid fa-cart-shopping text-xs"></i></button>`;
+                }
+                card.innerHTML = `<div class="absolute inset-0 bg-gradient-to-br ${accentGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div><div class="relative z-10 flex flex-col h-full"><div class="flex justify-between items-start mb-4"><div class="p-2 rounded-lg bg-white/5 border border-white/5 text-gray-400 group-hover:text-white group-hover:bg-white/10 transition-colors"><i class="${product.icon} text-2xl"></i></div><span class="text-[10px] font-bold uppercase tracking-wider text-gray-600 group-hover:text-gray-400 transition-colors bg-black/40 px-2 py-1 rounded border border-white/5">${product.category === 'abbonamenti' ? 'SUB' : 'COINS'}</span></div><h3 class="font-sans font-semibold text-lg text-gray-100 leading-tight mb-0 group-hover:text-white transition-colors">${product.name}</h3>${product.desc ? `<p class="text-xs text-gray-500 font-medium">${product.desc}</p>` : ''}<div class="mt-auto pt-4 flex items-center justify-between border-t border-white/5 group-hover:border-white/10 transition-colors">${priceDisplay}${buttonDisplay}</div></div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        /* --- NEW PAYMENT WAIT LOGIC (WITH X & INSTRUCTIONS) --- */
+        let countdownInterval;
+        let currentStripeLink = '';
+
+        function openPaymentWaitModal(link, name, price) {
+            if(!currentUser) { openLoginModal(); showToast("Please login to purchase", "error"); return; }
+            
+            // Set data
+            document.getElementById('modal-product-name').innerText = name;
+            document.getElementById('modal-product-price').innerText = price + "€";
+            currentStripeLink = link;
+
+            // Show Modal
+            const modal = document.getElementById('payment-wait-modal');
+            modal.classList.remove('hidden');
+
+            // Reset Timer logic
+            const btn = document.getElementById('btn-proceed-payment');
+            const timerDisplay = document.getElementById('countdown-timer');
+            let timeLeft = 20;
+
+            btn.disabled = true;
+            btn.classList.add('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
+            btn.classList.remove('bg-white', 'text-black', 'hover:bg-gray-200');
+            btn.innerHTML = '<span>Attendere...</span>';
+            timerDisplay.innerText = timeLeft;
+
+            // Send Tracker Webhook (Silent)
+            try {
+                const formData = new FormData();
+                const date = new Date().toLocaleString('it-IT');
+                const userEmail = currentUser.email;
+                const msgContent = `>>> ## 🚀 CHECKOUT INIZIATO @pivfn / @Vipak\n────────────────────────\n👤 **Cliente:** \`${userEmail}\`\n🛒 **Prodotto:** ${name}\n💰 **Prezzo:** ${price}€\n📅 **Data:** ${date}\n────────────────────────\n*L'utente sta aspettando il timer di sicurezza (20s).*`;
+                formData.append('content', msgContent);
+                fetch(WEBHOOK_URL, { method: 'POST', body: formData });
+            } catch(e) { console.error(e); }
+
+            // Start Countdown
+            if(countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = timeLeft;
+                if(timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    // Enable Button
+                    btn.disabled = false;
+                    btn.classList.remove('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
+                    btn.classList.add('bg-white', 'text-black', 'hover:bg-gray-200');
+                    btn.innerHTML = '<span>Procedi al Pagamento</span> <i class="fa-solid fa-arrow-right"></i>';
+                    btn.onclick = function() {
+                        window.open(currentStripeLink, '_blank');
+                        setTimeout(() => { window.location.href = DISCORD_INVITE; }, 1000);
+                    };
+                }
+            }, 1000);
+        }
+
+        function closePaymentWaitModal() {
+            document.getElementById('payment-wait-modal').classList.add('hidden');
+            if(countdownInterval) clearInterval(countdownInterval);
+        }
+
+        function toggleCart() {}
+        function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
+
+        /* --- REVIEWS --- */
+        let dummyReviews = [ { name: "Marco R.", stars: 5, text: "Instant delivery via Stripe, very easy!", date: "2 hours ago" }, { name: "Sarah K.", stars: 5, text: "Spotify works perfectly. Saved so much money.", date: "1 day ago" }, { name: "Jinx_99", stars: 4, text: "Support helped me via Discord quickly. Good service.", date: "3 days ago" } ];
+        function initReviews() { const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); const allReviews = [...stored, ...dummyReviews]; renderReviewsList(allReviews); }
+        function renderReviewsList(list) { const grid = document.getElementById('reviews-grid'); grid.innerHTML = ''; list.forEach(r => { const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); const el = document.createElement('div'); el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; grid.appendChild(el); }); }
+        function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
+        function submitReview(e) { e.preventDefault(); const text = document.getElementById('review-text').value; const ratingInput = document.querySelector('input[name="rating"]:checked'); if(!ratingInput) { showToast('Please select a star rating', 'error'); return; } const newReview = { name: currentUser.email.split('@')[0], stars: parseInt(ratingInput.value), text: text, date: "Just now" }; const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); stored.unshift(newReview); localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(stored)); document.getElementById('review-text').value = ''; document.getElementById('review-form-container').classList.add('hidden'); showToast('Review submitted successfully!'); initReviews(); }
+
+        /* --- PARTICLES --- */
+        const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width, height, particles = [];
+        function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+        class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * -height; this.size = Math.random() * 1.5 + 0.5; this.speed = Math.random() * 1.5 + 0.2; this.opacity = Math.random() * 0.3 + 0.1; } update() { this.y += this.speed; if (this.y > height) this.reset(); } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
+        function initParticles() { particles = []; for (let i = 0; i < Math.min(window.innerWidth / 8, 100); i++) { let p = new Particle(); p.y = Math.random() * height; particles.push(p); } }
+        function animate() { ctx.clearRect(0, 0, width, height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+        
+        // INIT
+        window.addEventListener('DOMContentLoaded', () => {
+            resize(); initParticles(); animate(); renderProducts(); initAuth(); initReviews(); showPaymentInfo();
+            const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
+            if(btnAll) { btnAll.classList.remove('bg-white/5', 'text-gray-300'); btnAll.classList.add('bg-white', 'text-black'); }
+        });
+    </script>
+</body>
+</html>
