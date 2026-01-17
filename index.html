@@ -218,11 +218,19 @@
                     <i class="fa-solid fa-credit-card text-2xl text-white"></i>
                 </div>
                 <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
-                <div class="text-left text-sm text-gray-400 space-y-3 mb-8">
+                
+                <div class="text-left text-sm text-gray-400 space-y-3 mb-6">
                     <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">secure payment</span>.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
                 </div>
+
+                <div class="w-full h-px bg-white/10 mb-4"></div>
+
+                <p class="text-gray-500 text-xs mb-6 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i> Secure payment with Stripe
+                </p>
+
                 <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
             </div>
         </div>
@@ -528,7 +536,6 @@
         }
         function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); }
 
-        /* --- SHOP LOGIC --- */
         function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
         function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
         
