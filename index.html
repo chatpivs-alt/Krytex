@@ -18,6 +18,25 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 
     <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
+            authDomain: "krytex-b0f40.firebaseapp.com",
+            projectId: "krytex-b0f40",
+            storageBucket: "krytex-b0f40.firebasestorage.app",
+            messagingSenderId: "750278159347",
+            appId: "1:750278159347:web:6179c52cf0ffa7c5578086",
+            measurementId: "G-1CF37QRQCP"
+        };
+        
+        try {
+            firebase.initializeApp(firebaseConfig);
+            console.log("Firebase OK");
+        } catch (e) {
+            console.error("Firebase Error:", e);
+        }
+    </script>
+
+    <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -195,7 +214,9 @@
         <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md" onclick="document.getElementById('info-modal').classList.add('hidden')"></div>
         <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative animate-card-entry">
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center">
-                <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6"><i class="fa-solid fa-credit-card text-2xl text-white"></i></div>
+                <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-credit-card text-2xl text-white"></i>
+                </div>
                 <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
                 <div class="text-left text-sm text-gray-400 space-y-3 mb-8">
                     <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
@@ -213,18 +234,14 @@
             <button onclick="closePaymentWaitModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition z-50 p-2">
                 <i class="fa-solid fa-times text-xl"></i>
             </button>
-
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center relative overflow-hidden">
                 <h3 class="font-display text-2xl font-bold text-white mb-2">Preparazione Ordine</h3>
                 <div class="bg-white/5 rounded-lg p-4 mb-6 border border-white/10">
                     <p class="text-white font-bold text-lg" id="modal-product-name">Nome Prodotto</p>
                     <p class="text-gray-400 text-sm" id="modal-product-price">0.00€</p>
                 </div>
-
                 <div class="text-left bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:
-                    </p>
+                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2"><i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:</p>
                     <ol class="text-xs text-gray-300 space-y-2 list-decimal pl-4">
                         <li>Verrai reindirizzato al pagamento sicuro <b>Stripe</b>.</li>
                         <li>Dopo aver pagato, fai uno <b>screenshot</b> della ricevuta.</li>
@@ -232,15 +249,11 @@
                         <li>Invia lo screen per riscattare il prodotto.</li>
                     </ol>
                 </div>
-
                 <div class="mb-6">
                     <div class="text-4xl font-display font-bold text-white animate-pulse" id="countdown-timer">20</div>
                     <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Secondi rimanenti</p>
                 </div>
-
-                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2">
-                    <span>Attendere...</span>
-                </button>
+                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2"><span>Attendere...</span></button>
             </div>
         </div>
     </div>
@@ -280,25 +293,7 @@
     </div>
 
     <script>
-        /* --- CONFIGURAZIONE FIREBASE (DATI REALI) --- */
-        const firebaseConfig = {
-            apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
-            authDomain: "krytex-b0f40.firebaseapp.com",
-            projectId: "krytex-b0f40",
-            storageBucket: "krytex-b0f40.firebasestorage.app",
-            messagingSenderId: "750278159347",
-            appId: "1:750278159347:web:6179c52cf0ffa7c5578086",
-            measurementId: "G-1CF37QRQCP"
-        };
-
-        // Inizializzazione Firebase (Safety check)
-        try {
-            firebase.initializeApp(firebaseConfig);
-            // Non serve salvare 'const app' se non lo usi, basta l'init.
-            // firebase.auth() sarà disponibile globalmente grazie agli script importati in head.
-        } catch (e) {
-            console.error("Firebase init error:", e);
-        }
+        const auth = firebase.auth();
 
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
@@ -332,11 +327,9 @@
         let currentFilter = 'all';
         let currentSearch = '';
 
-        // CONFIGURATION
         const WEBHOOK_URL = "https://discord.com/api/webhooks/1462117907176882420/vkCufFRgwmd5iYaH7-gDIlZwcOcCc9s5V3yNPyqBHI9ui8H_xeHnkkaf1tYFEw1LuswZ";
         const DISCORD_INVITE = "https://discord.gg/t3GTH2SnJH";
 
-        // PRODUCTS DATA
         const products = [
             { id: 1, category: 'abbonamenti', name: 'Spotify Premium 12M', price: 25.00, icon: 'fa-brands fa-spotify', desc: 'Abbonamento 12 Mesi', link: 'https://buy.stripe.com/dRmfZh6k41e03F35Ce1ZS0h' },
             { id: 2, category: 'abbonamenti', name: 'ChatGPT Go 1Y', price: 4.50, icon: 'fa-solid fa-robot', desc: 'Account Privato', link: 'https://buy.stripe.com/00w3cv4bW4qc3F35Ce1ZS0g' },
@@ -359,11 +352,10 @@
             { id: 19, category: 'crediti', name: '22000 Robux', price: 0, icon: 'fa-solid fa-cube', desc: 'SOLD OUT', soldOut: true }
         ];
 
-        /* --- FIREBASE AUTHENTICATION --- */
-        // Osserva i cambiamenti di stato (Login/Logout automatico e persistente)
+        /* --- AUTHENTICATION --- */
         firebase.auth().onAuthStateChanged((user) => {
             if (user) {
-                currentUser = user; // Salva l'oggetto user di Firebase
+                currentUser = user; 
                 updateAuthUI();
             } else {
                 currentUser = null;
@@ -373,12 +365,10 @@
 
         function handleAuth(e) {
             e.preventDefault();
-            
             const email = document.getElementById('auth-email').value;
             const pass = document.getElementById('auth-pass').value;
             const errorEl = document.getElementById('auth-error');
             const btn = e.target.querySelector('button');
-            
             errorEl.classList.add('hidden');
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
 
@@ -405,9 +395,7 @@
                         btn.innerHTML = 'Sign In';
                     })
                     .catch((error) => {
-                        let msg = "Invalid email or password.";
-                        if(error.code === 'auth/user-not-found') msg = "User not found.";
-                        errorEl.innerText = msg;
+                        errorEl.innerText = "Invalid email or password.";
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Sign In';
                     });
@@ -425,10 +413,8 @@
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const initial = currentUser.email.charAt(0).toUpperCase();
-                // Usa l'email di Firebase
                 const displayEmail = currentUser.email;
                 const displayName = displayEmail.split('@')[0];
-
                 container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
             } else {
                 container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
@@ -437,7 +423,6 @@
         function toggleUserDropdown() { const dd = document.getElementById('user-dropdown'); if(dd) dd.classList.toggle('active'); }
         document.addEventListener('click', function(event) { const container = document.getElementById('auth-container'); if (container && !container.contains(event.target)) { const dd = document.getElementById('user-dropdown'); if(dd) dd.classList.remove('active'); } });
         
-        // FIX MODAL OPENING
         let authModalTimeout;
         function openLoginModal() { 
             authMode = 'login'; 
@@ -446,33 +431,36 @@
             document.getElementById('auth-switch-text').innerText = "Don't have an account?"; 
             document.getElementById('auth-switch-btn').innerText = 'Register'; 
             document.getElementById('auth-error').classList.add('hidden'); 
-            
             const modal = document.getElementById('auth-modal'); 
             const content = document.getElementById('auth-content'); 
-            
             if (authModalTimeout) clearTimeout(authModalTimeout);
-            
             modal.classList.remove('hidden'); 
-            setTimeout(() => { 
-                content.classList.remove('opacity-0', 'scale-95'); 
-                content.classList.add('opacity-100', 'scale-100'); 
-            }, 10); 
+            setTimeout(() => { content.classList.remove('opacity-0', 'scale-95'); content.classList.add('opacity-100', 'scale-100'); }, 10); 
         }
-        
         function closeAuthModal() { 
             const modal = document.getElementById('auth-modal'); 
             const content = document.getElementById('auth-content'); 
-            
             content.classList.remove('opacity-100', 'scale-100'); 
             content.classList.add('opacity-0', 'scale-95'); 
-            
             authModalTimeout = setTimeout(() => modal.classList.add('hidden'), 300); 
         }
-        
-        function toggleAuthMode() { authMode = authMode === 'login' ? 'register' : 'login'; document.getElementById('auth-error').classList.add('hidden'); if (authMode === 'login') { document.getElementById('auth-title').innerText = 'Welcome Back'; document.getElementById('auth-btn-text').innerText = 'Sign In'; document.getElementById('auth-switch-text').innerText = "Don't have an account?"; document.getElementById('auth-switch-btn').innerText = 'Register'; } else { document.getElementById('auth-title').innerText = 'Create Account'; document.getElementById('auth-btn-text').innerText = 'Register Now'; document.getElementById('auth-switch-text').innerText = "Already have an account?"; document.getElementById('auth-switch-btn').innerText = 'Login'; } }
+        function toggleAuthMode() { 
+            authMode = authMode === 'login' ? 'register' : 'login'; 
+            document.getElementById('auth-error').classList.add('hidden'); 
+            if (authMode === 'login') { 
+                document.getElementById('auth-title').innerText = 'Welcome Back'; 
+                document.getElementById('auth-btn-text').innerText = 'Sign In'; 
+                document.getElementById('auth-switch-text').innerText = "Don't have an account?"; 
+                document.getElementById('auth-switch-btn').innerText = 'Register'; 
+            } else { 
+                document.getElementById('auth-title').innerText = 'Create Account'; 
+                document.getElementById('auth-btn-text').innerText = 'Register Now'; 
+                document.getElementById('auth-switch-text').innerText = "Already have an account?"; 
+                document.getElementById('auth-switch-btn').innerText = 'Login'; 
+            } 
+        }
         function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); }
 
-        /* --- SHOP LOGIC --- */
         function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
         function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
         
@@ -503,35 +491,24 @@
             });
         }
 
-        /* --- NEW PAYMENT WAIT LOGIC (WITH X & INSTRUCTIONS) --- */
         let countdownInterval;
         let currentStripeLink = '';
 
         window.openPaymentWaitModal = function(link, name, price) {
-            if(!currentUser) { 
-                openLoginModal(); 
-                showToast("Devi accedere per acquistare", "error"); 
-                return; 
-            }
-            
+            if(!currentUser) { openLoginModal(); showToast("Devi registrarti per acquistare!", "error"); return; }
             document.getElementById('modal-product-name').innerText = name;
             document.getElementById('modal-product-price').innerText = price + "€";
             currentStripeLink = link;
-
             const modal = document.getElementById('payment-wait-modal');
             modal.classList.remove('hidden');
-
             const btn = document.getElementById('btn-proceed-payment');
             const timerDisplay = document.getElementById('countdown-timer');
             let timeLeft = 20;
-
             btn.disabled = true;
             btn.classList.add('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
             btn.classList.remove('bg-white', 'text-black', 'hover:bg-gray-200');
             btn.innerHTML = '<span>Attendere...</span>';
             timerDisplay.innerText = timeLeft;
-
-            // Send Tracker Webhook (Silent)
             try {
                 const formData = new FormData();
                 const date = new Date().toLocaleString('it-IT');
@@ -540,7 +517,6 @@
                 formData.append('content', msgContent);
                 fetch(WEBHOOK_URL, { method: 'POST', body: formData });
             } catch(e) { console.error(e); }
-
             if(countdownInterval) clearInterval(countdownInterval);
             countdownInterval = setInterval(() => {
                 timeLeft--;
@@ -564,17 +540,14 @@
             if(countdownInterval) clearInterval(countdownInterval);
         }
 
-        function toggleCart() {}
         function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
 
-        /* --- REVIEWS --- */
         let dummyReviews = [ { name: "Marco R.", stars: 5, text: "Instant delivery via Stripe, very easy!", date: "2 hours ago" }, { name: "Sarah K.", stars: 5, text: "Spotify works perfectly. Saved so much money.", date: "1 day ago" }, { name: "Jinx_99", stars: 4, text: "Support helped me via Discord quickly. Good service.", date: "3 days ago" } ];
         function initReviews() { const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); const allReviews = [...stored, ...dummyReviews]; renderReviewsList(allReviews); }
         function renderReviewsList(list) { const grid = document.getElementById('reviews-grid'); grid.innerHTML = ''; list.forEach(r => { const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); const el = document.createElement('div'); el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; grid.appendChild(el); }); }
         function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
         function submitReview(e) { e.preventDefault(); const text = document.getElementById('review-text').value; const ratingInput = document.querySelector('input[name="rating"]:checked'); if(!ratingInput) { showToast('Please select a star rating', 'error'); return; } const newReview = { name: currentUser.email.split('@')[0], stars: parseInt(ratingInput.value), text: text, date: "Just now" }; const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); stored.unshift(newReview); localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(stored)); document.getElementById('review-text').value = ''; document.getElementById('review-form-container').classList.add('hidden'); showToast('Review submitted successfully!'); initReviews(); }
 
-        /* --- PARTICLES --- */
         const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width, height, particles = [];
         function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
         class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * -height; this.size = Math.random() * 1.5 + 0.5; this.speed = Math.random() * 1.5 + 0.2; this.opacity = Math.random() * 0.3 + 0.1; } update() { this.y += this.speed; if (this.y > height) this.reset(); } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
@@ -582,7 +555,6 @@
         function animate() { ctx.clearRect(0, 0, width, height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
         window.addEventListener('resize', () => { resize(); initParticles(); });
         
-        // INIT
         window.addEventListener('DOMContentLoaded', () => {
             resize(); initParticles(); animate(); renderProducts(); showPaymentInfo(); initReviews();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
