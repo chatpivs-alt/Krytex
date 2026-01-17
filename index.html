@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krytex | Digital Goods</title>
+    <title>Krytex</title>
+    <link rel="icon" type="image/png" href="cropped_circle_image.png">
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -13,6 +14,21 @@
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
+            authDomain: "krytex-b0f40.firebaseapp.com",
+            projectId: "krytex-b0f40",
+            storageBucket: "krytex-b0f40.firebasestorage.app",
+            messagingSenderId: "750278159347",
+            appId: "1:750278159347:web:6179c52cf0ffa7c5578086",
+            measurementId: "G-1CF37QRQCP"
+        };
+        // Inizializza subito
+        firebase.initializeApp(firebaseConfig);
+    </script>
 
     <script>
         tailwind.config = {
@@ -210,14 +226,18 @@
             <button onclick="closePaymentWaitModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition z-50 p-2">
                 <i class="fa-solid fa-times text-xl"></i>
             </button>
+
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center relative overflow-hidden">
                 <h3 class="font-display text-2xl font-bold text-white mb-2">Preparazione Ordine</h3>
                 <div class="bg-white/5 rounded-lg p-4 mb-6 border border-white/10">
                     <p class="text-white font-bold text-lg" id="modal-product-name">Nome Prodotto</p>
                     <p class="text-gray-400 text-sm" id="modal-product-price">0.00€</p>
                 </div>
+
                 <div class="text-left bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2"><i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:</p>
+                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:
+                    </p>
                     <ol class="text-xs text-gray-300 space-y-2 list-decimal pl-4">
                         <li>Verrai reindirizzato al pagamento sicuro <b>Stripe</b>.</li>
                         <li>Dopo aver pagato, fai uno <b>screenshot</b> della ricevuta.</li>
@@ -225,11 +245,15 @@
                         <li>Invia lo screen per riscattare il prodotto.</li>
                     </ol>
                 </div>
+
                 <div class="mb-6">
                     <div class="text-4xl font-display font-bold text-white animate-pulse" id="countdown-timer">20</div>
                     <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Secondi rimanenti</p>
                 </div>
-                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2"><span>Attendere...</span></button>
+
+                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                    <span>Attendere...</span>
+                </button>
             </div>
         </div>
     </div>
@@ -265,22 +289,6 @@
     </div>
 
     <script>
-        /* --- CONFIGURAZIONE FIREBASE --- */
-        const firebaseConfig = {
-            apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
-            authDomain: "krytex-b0f40.firebaseapp.com",
-            projectId: "krytex-b0f40",
-            storageBucket: "krytex-b0f40.firebasestorage.app",
-            messagingSenderId: "750278159347",
-            appId: "1:750278159347:web:6179c52cf0ffa7c5578086",
-            measurementId: "G-1CF37QRQCP"
-        };
-
-        // Inizializzazione Firebase
-        const app = firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const analytics = firebase.analytics();
-
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -353,18 +361,16 @@
 
         function handleAuth(e) {
             e.preventDefault();
-            
             const email = document.getElementById('auth-email').value;
             const pass = document.getElementById('auth-pass').value;
             const errorEl = document.getElementById('auth-error');
             const btn = e.target.querySelector('button');
-            
             errorEl.classList.add('hidden');
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
 
             if (authMode === 'register') {
                 firebase.auth().createUserWithEmailAndPassword(email, pass)
-                    .then((userCredential) => {
+                    .then(() => {
                         showToast('Welcome to Krytex!');
                         closeAuthModal();
                         btn.innerHTML = 'Register Now';
@@ -379,15 +385,13 @@
                     });
             } else {
                 firebase.auth().signInWithEmailAndPassword(email, pass)
-                    .then((userCredential) => {
+                    .then(() => {
                         showToast('Successfully logged in.');
                         closeAuthModal();
                         btn.innerHTML = 'Sign In';
                     })
                     .catch((error) => {
-                        let msg = "Invalid email or password.";
-                        if(error.code === 'auth/user-not-found') msg = "User not found.";
-                        errorEl.innerText = msg;
+                        errorEl.innerText = "Invalid email or password.";
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Sign In';
                     });
@@ -405,10 +409,8 @@
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const initial = currentUser.email.charAt(0).toUpperCase();
-                const displayEmail = currentUser.email;
-                const displayName = displayEmail.split('@')[0];
-
-                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
+                const displayName = currentUser.email.split('@')[0];
+                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${currentUser.email}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
             } else {
                 container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
             }
@@ -451,7 +453,7 @@
             });
         }
 
-        /* --- PAYMENT & BUTTON LOGIC --- */
+        /* --- NEW PAYMENT WAIT LOGIC --- */
         let countdownInterval;
         let currentStripeLink = '';
 
@@ -519,8 +521,7 @@
         
         function initReviews() { 
             const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); 
-            const allReviews = stored.length > 0 ? stored : dummyReviews; // Force dummy if empty
-            // Merge if you want both: const allReviews = [...stored, ...dummyReviews];
+            const allReviews = stored.length > 0 ? stored : dummyReviews; 
             renderReviewsList(allReviews); 
         }
         
