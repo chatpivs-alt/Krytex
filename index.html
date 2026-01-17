@@ -88,6 +88,18 @@
         input[type="color"] { -webkit-appearance: none; border: none; width: 100%; height: 40px; border-radius: 8px; cursor: pointer; background: none; }
         input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
         input[type="color"]::-webkit-color-swatch { border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; }
+
+        /* CUSTOM SELECT */
+        .custom-select { position: relative; width: 100%; cursor: pointer; user-select: none; }
+        .select-selected { background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 16px; font-size: 14px; color: #d1d5db; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; }
+        .select-selected:hover { background-color: rgba(255,255,255,0.1); }
+        .select-selected:after { content: '\f078'; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 12px; transition: transform 0.3s; }
+        .select-selected.select-arrow-active:after { transform: rotate(180deg); }
+        .select-items { position: absolute; background-color: #18181b; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; top: 110%; left: 0; right: 0; z-index: 99; overflow: hidden; max-height: 0; opacity: 0; transition: all 0.3s ease-in-out; }
+        .select-items.select-show { max-height: 200px; opacity: 1; }
+        .select-item { padding: 10px 16px; font-size: 14px; color: #9ca3af; border-bottom: 1px solid rgba(255,255,255,0.05); transition: background-color 0.2s; }
+        .select-item:last-child { border-bottom: none; }
+        .select-item:hover { background-color: rgba(255,255,255,0.1); color: white; }
     </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-white/30 selection:text-white">
@@ -158,7 +170,7 @@
     </main>
 
     <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
-        <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Everything you need to know about Krytex.</p></div>
+        <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Common questions about our services and delivery.</p></div>
         <div class="max-w-3xl mx-auto space-y-4">
             
             <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
@@ -384,15 +396,21 @@
                             </div>
 
                             <div class="flex gap-2">
-                                <select class="w-1/2 p-2 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 focus:outline-none">
-                                    <option>English (US)</option>
-                                    <option>Italiano</option>
-                                    <option>Español</option>
-                                </select>
-                                <select class="w-1/2 p-2 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 focus:outline-none">
-                                    <option>EUR (€)</option>
-                                    <option>USD ($)</option>
-                                </select>
+                                <div class="custom-select w-1/2">
+                                    <div class="select-selected" onclick="toggleSelect(this)">English (US)</div>
+                                    <div class="select-items">
+                                        <div class="select-item" onclick="selectOption(this, 'English (US)')">English (US)</div>
+                                        <div class="select-item" onclick="selectOption(this, 'Italiano')">Italiano</div>
+                                        <div class="select-item" onclick="selectOption(this, 'Español')">Español</div>
+                                    </div>
+                                </div>
+                                <div class="custom-select w-1/2">
+                                    <div class="select-selected" onclick="toggleSelect(this)">EUR (€)</div>
+                                    <div class="select-items">
+                                        <div class="select-item" onclick="selectOption(this, 'EUR (€)')">EUR (€)</div>
+                                        <div class="select-item" onclick="selectOption(this, 'USD ($)')">USD ($)</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <hr class="border-white/5 my-4">
@@ -466,6 +484,32 @@
                 icon.classList.add('text-white');
             }
         }
+
+        /* --- CUSTOM SELECT LOGIC --- */
+        function toggleSelect(el) {
+            el.classList.toggle("select-arrow-active");
+            el.nextElementSibling.classList.toggle("select-show");
+        }
+
+        function selectOption(el, value) {
+            const selected = el.parentElement.previousElementSibling;
+            selected.innerHTML = value;
+            toggleSelect(selected);
+        }
+
+        // Close select if clicked outside
+        document.addEventListener("click", function(e) {
+            if (!e.target.matches('.select-selected')) {
+                const selects = document.getElementsByClassName("select-items");
+                const selected = document.getElementsByClassName("select-selected");
+                for (let i = 0; i < selects.length; i++) {
+                    if (selects[i].classList.contains('select-show')) {
+                        selects[i].classList.remove('select-show');
+                        selected[i].classList.remove("select-arrow-active");
+                    }
+                }
+            }
+        });
 
         /* --- STATE --- */
         const STORAGE_KEY_ORDERS = 'krytex_orders';
