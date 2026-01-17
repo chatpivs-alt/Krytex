@@ -73,6 +73,10 @@
         .dropdown-menu { transform-origin: top right; transform: scale(0.95); opacity: 0; visibility: hidden; transition: all 0.2s ease-in-out; }
         .dropdown-menu.active { transform: scale(1); opacity: 1; visibility: visible; }
         .text-gradient-white { background: linear-gradient(to right, #ffffff, #9ca3af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .star-rating input { display: none; }
+        .star-rating label { cursor: pointer; color: #4b5563; transition: color 0.2s; }
+        .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #ffffff; }
+        .star-rating { direction: rtl; display: inline-flex; }
         
         /* SETTINGS TABS */
         .settings-tab-btn { color: #6b7280; border-bottom: 2px solid transparent; transition: all 0.3s; }
@@ -151,6 +155,40 @@
         </div>
     </main>
 
+    <section class="container mx-auto px-4 py-8 relative z-10 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+            <div>
+                <h2 class="font-display text-3xl font-bold tracking-tight mb-2">Verified <span class="text-gradient-white">Reviews</span></h2>
+                <div class="flex items-center gap-2 text-sm text-gray-400">
+                    <span class="flex text-white text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                    <span>4.9/5 Average Rating</span>
+                </div>
+            </div>
+            <button onclick="toggleReviewForm()" class="px-6 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold transition">Write a Review</button>
+        </div>
+
+        <div id="review-form-container" class="hidden mb-10 animate-card-entry">
+            <div class="glass-panel p-6 rounded-xl max-w-2xl border border-white/10">
+                <h4 class="font-bold text-white mb-4">Share your experience</h4>
+                <form onsubmit="submitReview(event)" class="space-y-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-gray-400 uppercase">Rating</label>
+                        <div class="star-rating self-start text-xl">
+                            <input type="radio" id="star5" name="rating" value="5" /><label for="star5"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2"><i class="fa-solid fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1"><i class="fa-solid fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div><label class="text-xs text-gray-400 uppercase">Comment</label><textarea id="review-text" required placeholder="Tell us about your purchase..." class="input-elite w-full p-3 rounded-lg h-24 text-sm mt-1"></textarea></div>
+                    <button type="submit" class="btn-elite w-full py-2 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition">Post Review</button>
+                </form>
+            </div>
+        </div>
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
     <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
         <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Common questions about our services and delivery.</p></div>
         <div class="max-w-3xl mx-auto space-y-4">
@@ -175,22 +213,23 @@
     </section>
 
     <footer class="border-t border-white/5 bg-black/40 backdrop-blur-lg mt-auto">
-        <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+        <div class="container mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            
+            <div class="flex items-center justify-center md:justify-start gap-2 opacity-50 hover:opacity-100 transition-opacity">
                 <span class="font-display font-bold tracking-tight">KRYTEX<span class="text-white">.</span></span>
                 <span class="text-sm text-gray-600">© 2025</span>
             </div>
 
-            <div class="flex items-center gap-4 text-gray-500 opacity-60">
-                <i class="fa-brands fa-cc-visa text-xl hover:text-white transition-colors"></i>
-                <i class="fa-brands fa-cc-mastercard text-xl hover:text-white transition-colors"></i>
+            <div class="flex items-center justify-center gap-5 text-gray-500 opacity-60">
+                <i class="fa-brands fa-cc-visa text-2xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-mastercard text-2xl hover:text-white transition-colors"></i>
                 <i class="fa-brands fa-paypal text-xl hover:text-white transition-colors"></i>
-                <i class="fa-brands fa-apple-pay text-xl hover:text-white transition-colors"></i>
-                <i class="fa-brands fa-google-pay text-xl hover:text-white transition-colors"></i>
-                <i class="fa-brands fa-amazon-pay text-xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-apple-pay text-2xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-google-pay text-2xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-amazon-pay text-2xl hover:text-white transition-colors"></i>
             </div>
 
-            <div class="flex gap-6">
+            <div class="flex justify-center md:justify-end gap-6">
                 <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="text-gray-500 hover:text-[#5865F2] transition-colors"><i class="fa-brands fa-discord text-xl"></i></a>
             </div>
         </div>
@@ -204,19 +243,15 @@
                     <i class="fa-solid fa-credit-card text-2xl text-white"></i>
                 </div>
                 <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
-                
                 <div class="text-left text-sm text-gray-400 space-y-3 mb-6">
                     <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">secure payment</span>.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
                 </div>
-
                 <div class="w-full h-px bg-white/10 mb-4"></div>
-
                 <p class="text-gray-500 text-xs mb-6 flex items-center justify-center gap-2">
                     <i class="fa-solid fa-shield-halved"></i> Secure payment with Stripe
                 </p>
-
                 <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
             </div>
         </div>
@@ -391,6 +426,7 @@
         }
 
         /* --- STATE --- */
+        const STORAGE_KEY_REVIEWS = 'nexora_reviews';
         const STORAGE_KEY_ORDERS = 'krytex_orders';
         let currentUser = null;
         let authMode = 'login';
@@ -720,6 +756,12 @@
 
         function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
 
+        let dummyReviews = [ { name: "Marco R.", stars: 5, text: "Instant delivery via Stripe, very easy!", date: "2 hours ago" }, { name: "Sarah K.", stars: 5, text: "Spotify works perfectly. Saved so much money.", date: "1 day ago" }, { name: "Jinx_99", stars: 4, text: "Support helped me via Discord quickly. Good service.", date: "3 days ago" } ];
+        function initReviews() { const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); const allReviews = [...stored, ...dummyReviews]; renderReviewsList(allReviews); }
+        function renderReviewsList(list) { const grid = document.getElementById('reviews-grid'); grid.innerHTML = ''; list.forEach(r => { const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); const el = document.createElement('div'); el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; grid.appendChild(el); }); }
+        function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
+        function submitReview(e) { e.preventDefault(); const text = document.getElementById('review-text').value; const ratingInput = document.querySelector('input[name="rating"]:checked'); if(!ratingInput) { showToast('Please select a star rating', 'error'); return; } const newReview = { name: currentUser.email.split('@')[0], stars: parseInt(ratingInput.value), text: text, date: "Just now" }; const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); stored.unshift(newReview); localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(stored)); document.getElementById('review-text').value = ''; document.getElementById('review-form-container').classList.add('hidden'); showToast('Review submitted successfully!'); initReviews(); }
+
         const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width, height, particles = [];
         function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
         class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * -height; this.size = Math.random() * 1.5 + 0.5; this.speed = Math.random() * 1.5 + 0.2; this.opacity = Math.random() * 0.3 + 0.1; } update() { this.y += this.speed; if (this.y > height) this.reset(); } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
@@ -728,7 +770,7 @@
         window.addEventListener('resize', () => { resize(); initParticles(); });
         
         window.addEventListener('DOMContentLoaded', () => {
-            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo();
+            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo(); initReviews();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
             if(btnAll) { btnAll.classList.remove('bg-white/5', 'text-gray-300'); btnAll.classList.add('bg-white', 'text-black'); }
         });
