@@ -113,7 +113,7 @@
                 <img src="cropped_circle_image.png" alt="Krytex Logo" class="w-10 h-10 rounded-full shadow-lg shadow-white/10 group-hover:scale-105 transition-transform object-cover">
                 <div class="flex flex-col">
                     <span class="font-display font-bold text-xl tracking-tight leading-none text-white">KRYTEX<span class="text-gray-400">.</span></span>
-                    <span class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium group-hover:text-white transition-colors">Digital Store</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium group-hover:text-white transition-colors" data-key="digital_store">Digital Store</span>
                 </div>
             </div>
             <div class="flex items-center gap-4">
@@ -127,36 +127,36 @@
         <div class="container mx-auto relative z-10 max-w-4xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                <span class="text-xs font-medium text-gray-300 tracking-wide uppercase">System Operational</span>
+                <span class="text-xs font-medium text-gray-300 tracking-wide uppercase" data-key="system_op">System Operational</span>
             </div>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">Beyond Limits.<br><span class="text-gradient-white">Krytex Delivery.</span></h1>
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight" data-key="hero_title">Beyond Limits.<br><span class="text-gradient-white">Krytex Delivery.</span></h1>
             
             <div class="relative max-w-md mx-auto mb-10 group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <i class="fa-solid fa-magnifying-glass text-gray-500 group-focus-within:text-white transition-colors"></i>
                 </div>
-                <input type="text" id="searchInput" placeholder="Search for products..." oninput="handleSearch(this.value)" class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-white/50 focus:bg-white/10 transition-all shadow-lg backdrop-blur-sm">
+                <input type="text" id="searchInput" data-placeholder="search_placeholder" placeholder="Search for products..." oninput="handleSearch(this.value)" class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-white/50 focus:bg-white/10 transition-all shadow-lg backdrop-blur-sm">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-12">
                 <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
                     <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-bolt"></i></div>
-                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">Instant Delivery</p><p class="text-[10px] text-gray-500">Via Stripe</p></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide" data-key="instant_del">Instant Delivery</p><p class="text-[10px] text-gray-500">Via Stripe</p></div>
                 </div>
                 <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
                     <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-shield-halved"></i></div>
-                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">Secure Payment</p><p class="text-[10px] text-gray-500">Stripe SSL</p></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide" data-key="secure_pay">Secure Payment</p><p class="text-[10px] text-gray-500">Stripe SSL</p></div>
                 </div>
                 <div class="glass-panel p-3 rounded-xl flex items-center justify-center gap-3 border border-white/5 hover:bg-white/5 transition-colors">
                     <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-headset"></i></div>
-                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide">24/7 Support</p><p class="text-[10px] text-gray-500">Discord Assistance</p></div>
+                    <div class="text-left"><p class="font-bold text-white text-xs uppercase tracking-wide" data-key="support_247">24/7 Support</p><p class="text-[10px] text-gray-500">Discord Assistance</p></div>
                 </div>
             </div>
             
             <div class="flex flex-wrap justify-center gap-3" id="category-filters">
-                <button onclick="filterProducts('all')" class="category-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">All</button>
-                <button onclick="filterProducts('abbonamenti')" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Subscriptions</button>
-                <button onclick="filterProducts('crediti')" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Credits & Coins</button>
+                <button onclick="filterProducts('all')" data-key="cat_all" class="category-btn active px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">All</button>
+                <button onclick="filterProducts('abbonamenti')" data-key="cat_subs" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Subscriptions</button>
+                <button onclick="filterProducts('crediti')" data-key="cat_credits" class="category-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 border border-transparent hover:border-white/10 bg-white/5 hover:bg-white/10 text-gray-300">Credits & Coins</button>
             </div>
         </div>
     </header>
@@ -165,51 +165,51 @@
         <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         <div id="no-results" class="hidden text-center py-12">
             <i class="fa-solid fa-magnifying-glass text-4xl text-gray-700 mb-4"></i>
-            <p class="text-gray-500">No products found matching your search.</p>
+            <p class="text-gray-500" data-key="no_results">No products found matching your search.</p>
         </div>
     </main>
 
     <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
-        <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Frequently Asked <span class="text-gradient-white">Questions</span></h2><p class="text-gray-400">Common questions about our services and delivery.</p></div>
+        <div class="text-center mb-10"><h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2" data-key="faq_title">Frequently Asked Questions</h2><p class="text-gray-400" data-key="faq_subtitle">Common questions about our services and delivery.</p></div>
         <div class="max-w-3xl mx-auto space-y-4">
             
             <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
                 <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors">How do I receive my product?</span>
+                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors" data-key="faq_q1">How do I receive my product?</span>
                     <i class="fa-solid fa-chevron-down text-gray-500 group-hover:text-white transition-all duration-300 transform"></i>
                 </button>
                 <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out text-gray-400 bg-black/20">
-                    <div class="pb-5 pt-1 text-sm leading-relaxed">Most products are delivered instantly via Stripe email confirmation. For specific accounts, please open a ticket on our Discord server after purchase.</div>
+                    <div class="pb-5 pt-1 text-sm leading-relaxed" data-key="faq_a1">Most products are delivered instantly via Stripe email confirmation. For specific accounts, please open a ticket on our Discord server after purchase.</div>
                 </div>
             </div>
 
             <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
                 <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors">Are the accounts private?</span>
+                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors" data-key="faq_q2">Are the accounts private?</span>
                     <i class="fa-solid fa-chevron-down text-gray-500 group-hover:text-white transition-all duration-300 transform"></i>
                 </button>
                 <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out text-gray-400 bg-black/20">
-                    <div class="pb-5 pt-1 text-sm leading-relaxed">Yes, all accounts sold (Netflix, Spotify, ChatGPT) are completely private and personal. You can change the password and customize them.</div>
+                    <div class="pb-5 pt-1 text-sm leading-relaxed" data-key="faq_a2">Yes, all accounts sold (Netflix, Spotify, ChatGPT) are completely private and personal. You can change the password and customize them.</div>
                 </div>
             </div>
 
             <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
                 <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors">What if I have an issue?</span>
+                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors" data-key="faq_q3">What if I have an issue?</span>
                     <i class="fa-solid fa-chevron-down text-gray-500 group-hover:text-white transition-all duration-300 transform"></i>
                 </button>
                 <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out text-gray-400 bg-black/20">
-                    <div class="pb-5 pt-1 text-sm leading-relaxed">We offer 24/7 support via Discord. Just open a ticket and one of our staff members will assist you immediately.</div>
+                    <div class="pb-5 pt-1 text-sm leading-relaxed" data-key="faq_a3">We offer 24/7 support via Discord. Just open a ticket and one of our staff members will assist you immediately.</div>
                 </div>
             </div>
 
             <div class="glass-panel rounded-xl overflow-hidden group border border-white/5 hover:border-white/10 transition-colors">
                 <button class="w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
-                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors">Do you offer refunds?</span>
+                    <span class="font-medium text-lg text-gray-200 group-hover:text-white transition-colors" data-key="faq_q4">Do you offer refunds?</span>
                     <i class="fa-solid fa-chevron-down text-gray-500 group-hover:text-white transition-all duration-300 transform"></i>
                 </button>
                 <div class="px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out text-gray-400 bg-black/20">
-                    <div class="pb-5 pt-1 text-sm leading-relaxed">Refunds are provided only if the product is defective and we cannot provide a replacement within 24 hours.</div>
+                    <div class="pb-5 pt-1 text-sm leading-relaxed" data-key="faq_a4">Refunds are provided only if the product is defective and we cannot provide a replacement within 24 hours.</div>
                 </div>
             </div>
 
@@ -218,9 +218,9 @@
         <div class="text-center mt-12 flex flex-col items-center gap-3">
             <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="inline-flex items-center gap-3 bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(88,101,242,0.3)] hover:shadow-[0_0_30px_rgba(88,101,242,0.5)] transform hover:-translate-y-1">
                 <i class="fa-brands fa-discord text-xl"></i>
-                <span>Join Support Server</span>
+                <span data-key="join_discord">Join Support Server</span>
             </a>
-            <p class="text-gray-500 text-sm">Need personalized help? Open a ticket instantly.</p>
+            <p class="text-gray-500 text-sm" data-key="need_help">Need personalized help? Open a ticket instantly.</p>
         </div>
     </section>
 
@@ -254,17 +254,21 @@
                 <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
                     <i class="fa-solid fa-credit-card text-2xl text-white"></i>
                 </div>
-                <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
+                <h2 class="font-display text-2xl font-bold text-white mb-4" data-key="info_title">Secure Checkout</h2>
+                
                 <div class="text-left text-sm text-gray-400 space-y-3 mb-6">
-                    <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
-                    <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">secure payment</span>.</p>
-                    <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
+                    <p class="flex gap-3"><span class="font-bold text-white">1.</span> <span data-key="info_step1">Select your product.</span></p>
+                    <p class="flex gap-3"><span class="font-bold text-white">2.</span> <span data-key="info_step2">You will be redirected to secure payment.</span></p>
+                    <p class="flex gap-3"><span class="font-bold text-white">3.</span> <span data-key="info_step3">After payment, join Discord for support if needed.</span></p>
                 </div>
+
                 <div class="w-full h-px bg-white/10 mb-4"></div>
+
                 <p class="text-gray-500 text-xs mb-6 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-shield-halved"></i> Secure payment with Stripe
+                    <i class="fa-solid fa-shield-halved"></i> <span data-key="info_stripe">Secure payment with Stripe</span>
                 </p>
-                <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
+
+                <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition" data-key="info_btn">Enter Shop</button>
             </div>
         </div>
     </div>
@@ -276,25 +280,25 @@
                 <i class="fa-solid fa-times text-xl"></i>
             </button>
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center relative overflow-hidden">
-                <h3 class="font-display text-2xl font-bold text-white mb-2">Preparazione Ordine</h3>
+                <h3 class="font-display text-2xl font-bold text-white mb-2" data-key="wait_title">Preparazione Ordine</h3>
                 <div class="bg-white/5 rounded-lg p-4 mb-6 border border-white/10">
                     <p class="text-white font-bold text-lg" id="modal-product-name">Nome Prodotto</p>
                     <p class="text-gray-400 text-sm" id="modal-product-price">0.00€</p>
                 </div>
                 <div class="text-left bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2"><i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:</p>
+                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2"><i class="fa-solid fa-info-circle"></i> <span data-key="wait_info">Read while waiting:</span></p>
                     <ol class="text-xs text-gray-300 space-y-2 list-decimal pl-4">
-                        <li>Verrai reindirizzato al pagamento sicuro <b>Stripe</b>.</li>
-                        <li>Dopo aver pagato, fai uno <b>screenshot</b> della ricevuta.</li>
-                        <li>Entra nel nostro <b>Discord</b> e apri un Ticket.</li>
-                        <li>Invia lo screen per riscattare il prodotto.</li>
+                        <li data-key="wait_li1">You will be redirected to Stripe.</li>
+                        <li data-key="wait_li2">Take a screenshot of the receipt.</li>
+                        <li data-key="wait_li3">Join Discord and open a ticket.</li>
+                        <li data-key="wait_li4">Send the screenshot to claim.</li>
                     </ol>
                 </div>
                 <div class="mb-6">
                     <div class="text-4xl font-display font-bold text-white animate-pulse" id="countdown-timer">20</div>
-                    <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Secondi rimanenti</p>
+                    <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest" data-key="wait_sec">Seconds remaining</p>
                 </div>
-                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2"><span>Attendere...</span></button>
+                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2"><span data-key="wait_btn_wait">Wait...</span></button>
             </div>
         </div>
     </div>
@@ -307,19 +311,19 @@
             </button>
 
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5">
-                <div class="text-center mb-8"><h2 class="font-display text-2xl font-bold text-white mb-2" id="auth-title">Welcome Back</h2><p class="text-gray-500 text-sm" id="auth-subtitle">Login to review products</p></div>
+                <div class="text-center mb-8"><h2 class="font-display text-2xl font-bold text-white mb-2" id="auth-title" data-key="auth_welcome">Welcome Back</h2><p class="text-gray-500 text-sm" id="auth-subtitle">Login to review products</p></div>
                 <div id="auth-error" class="hidden bg-white/10 border border-white/20 text-white text-xs p-3 rounded-lg mb-4 text-center"></div>
                 <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
                     <div id="auth-username-container" class="hidden">
-                        <label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Username</label>
+                        <label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide" data-key="auth_username">Username</label>
                         <div class="relative">
                             <i class="fa-regular fa-user absolute left-3 top-3 text-gray-500"></i>
                             <input type="text" id="auth-username" placeholder="Choose a username" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm">
                         </div>
                     </div>
                     <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Email</label><div class="relative"><i class="fa-regular fa-envelope absolute left-3 top-3 text-gray-500"></i><input type="email" id="auth-email" required placeholder="user@example.com" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
-                    <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i><input type="password" id="auth-pass" required placeholder="••••••••" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
-                    <button type="submit" class="btn-elite w-full bg-white hover:bg-gray-200 text-black font-bold py-3 rounded-lg transition-colors mt-6"><span id="auth-btn-text">Sign In</span></button>
+                    <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide" data-key="auth_password">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i><input type="password" id="auth-pass" required placeholder="••••••••" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
+                    <button type="submit" class="btn-elite w-full bg-white hover:bg-gray-200 text-black font-bold py-3 rounded-lg transition-colors mt-6"><span id="auth-btn-text" data-key="auth_signin">Sign In</span></button>
                 </form>
                 
                 <div class="flex items-center gap-4 my-4">
@@ -328,10 +332,10 @@
                     <div class="h-px bg-white/10 flex-1"></div>
                 </div>
                 <button type="button" onclick="signInWithGoogle()" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition flex items-center justify-center gap-2 text-sm font-medium">
-                    <i class="fa-brands fa-google"></i> Continue with Google
+                    <i class="fa-brands fa-google"></i> <span data-key="auth_google">Continue with Google</span>
                 </button>
 
-                <div class="mt-6 text-center text-sm text-gray-500"><span id="auth-switch-text">Don't have an account?</span><button onclick="toggleAuthMode()" class="text-white hover:text-gray-300 font-medium ml-1" id="auth-switch-btn">Register</button></div>
+                <div class="mt-6 text-center text-sm text-gray-500"><span id="auth-switch-text" data-key="auth_no_acc">Don't have an account?</span><button onclick="toggleAuthMode()" class="text-white hover:text-gray-300 font-medium ml-1" id="auth-switch-btn" data-key="auth_register">Register</button></div>
             </div>
         </div>
     </div>
@@ -342,21 +346,21 @@
             <div class="bg-[#09090b] rounded-xl p-0 border border-white/5 overflow-hidden flex flex-col md:flex-row h-[500px]">
                 
                 <div class="w-full md:w-1/3 bg-black/40 border-r border-white/5 p-4 flex flex-col">
-                    <h2 class="font-display text-xl font-bold text-white mb-6 px-2">Settings</h2>
+                    <h2 class="font-display text-xl font-bold text-white mb-6 px-2" data-key="settings_title">Settings</h2>
                     <div class="space-y-1">
                         <button onclick="switchTab('general')" class="settings-tab-btn active w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
-                            <i class="fa-solid fa-user"></i> General
+                            <i class="fa-solid fa-user"></i> <span data-key="set_general">General</span>
                         </button>
                         <button onclick="switchTab('orders')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
-                            <i class="fa-solid fa-clock-rotate-left"></i> Order History
+                            <i class="fa-solid fa-clock-rotate-left"></i> <span data-key="set_orders">Order History</span>
                         </button>
                         <button onclick="switchTab('appearance')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
-                            <i class="fa-solid fa-palette"></i> Appearance
+                            <i class="fa-solid fa-palette"></i> <span data-key="set_appearance">Appearance</span>
                         </button>
                     </div>
                     <div class="mt-auto pt-4 border-t border-white/5">
                         <button onclick="logout()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition flex items-center gap-3">
-                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                            <i class="fa-solid fa-right-from-bracket"></i> <span data-key="logout">Logout</span>
                         </button>
                     </div>
                 </div>
@@ -364,7 +368,7 @@
                 <div class="w-full md:w-2/3 p-6 overflow-y-auto bg-[#09090b]">
                     
                     <div id="tab-general" class="settings-content active">
-                        <h3 class="text-lg font-bold text-white mb-4">General Settings</h3>
+                        <h3 class="text-lg font-bold text-white mb-4" data-key="set_gen_title">General Settings</h3>
                         <div class="space-y-4">
                             <div class="p-4 bg-white/5 rounded-xl border border-white/5">
                                 <p class="text-xs text-gray-500 uppercase mb-1">Email</p>
@@ -373,21 +377,21 @@
                             
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                                    <span class="text-sm text-gray-300">Email Notifications</span>
+                                    <span class="text-sm text-gray-300" data-key="set_email_notif">Email Notifications</span>
                                     <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
                                         <input type="checkbox" name="toggle" id="toggle-notif" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600 checked:right-0 checked:border-green-400"/>
                                         <label for="toggle-notif" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                                    <span class="text-sm text-gray-300">Newsletter</span>
+                                    <span class="text-sm text-gray-300" data-key="set_newsletter">Newsletter</span>
                                     <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
                                         <input type="checkbox" name="toggle" id="toggle-news" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600 checked:right-0 checked:border-green-400"/>
                                         <label for="toggle-news" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
                                     </div>
                                 </div>
                                 <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                                    <span class="text-sm text-gray-300">Privacy Mode</span>
+                                    <span class="text-sm text-gray-300" data-key="set_privacy">Privacy Mode</span>
                                     <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
                                         <input type="checkbox" name="toggle" id="toggle-privacy" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600"/>
                                         <label for="toggle-privacy" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
@@ -414,20 +418,20 @@
                             </div>
 
                             <hr class="border-white/5 my-4">
-                            <h3 class="text-lg font-bold text-white mb-2">Security</h3>
-                            <button onclick="resetPassword()" class="w-full px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-bold transition">Change Password</button>
+                            <h3 class="text-lg font-bold text-white mb-2" data-key="set_security">Security</h3>
+                            <button onclick="resetPassword()" class="w-full px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-bold transition" data-key="set_change_pass">Change Password</button>
                         </div>
                     </div>
 
                     <div id="tab-orders" class="settings-content hidden">
-                        <h3 class="text-lg font-bold text-white mb-4">Order History</h3>
+                        <h3 class="text-lg font-bold text-white mb-4" data-key="set_orders_title">Order History</h3>
                         <div id="orders-list" class="space-y-3">
-                            <div class="text-center py-10 text-gray-500 text-sm">No orders found.</div>
+                            <div class="text-center py-10 text-gray-500 text-sm" data-key="no_orders">No orders found.</div>
                         </div>
                     </div>
 
                     <div id="tab-appearance" class="settings-content hidden">
-                        <h3 class="text-lg font-bold text-white mb-4">Trending Colors</h3>
+                        <h3 class="text-lg font-bold text-white mb-4" data-key="set_trending">Trending Colors</h3>
                         <div class="grid grid-cols-4 gap-4 mb-8">
                             <div onclick="changeTheme('#050505')" class="theme-dot active bg-[#050505] shadow-lg" title="Void Black"></div>
                             <div onclick="changeTheme('#0f172a')" class="theme-dot bg-[#0f172a] shadow-lg" title="Midnight Blue"></div>
@@ -439,12 +443,12 @@
                             <div onclick="changeTheme('#1c1917')" class="theme-dot bg-[#1c1917] shadow-lg" title="Gunmetal"></div>
                         </div>
 
-                        <h3 class="text-lg font-bold text-white mb-2">All Colors</h3>
-                        <p class="text-sm text-gray-400 mb-3">Pick any color from the spectrum.</p>
+                        <h3 class="text-lg font-bold text-white mb-2" data-key="set_all_colors">All Colors</h3>
+                        <p class="text-sm text-gray-400 mb-3" data-key="set_pick_color">Pick any color from the spectrum.</p>
                         <div class="relative w-full h-12 bg-white/5 rounded-lg border border-white/10 overflow-hidden flex items-center justify-center cursor-pointer hover:bg-white/10 transition">
                             <input type="color" oninput="changeTheme(this.value)" class="absolute inset-0 opacity-0 w-full h-full cursor-pointer">
                             <span class="text-sm font-medium text-white flex items-center gap-2 pointer-events-none">
-                                <i class="fa-solid fa-eye-dropper"></i> Open Color Picker
+                                <i class="fa-solid fa-eye-dropper"></i> <span data-key="set_open_picker">Open Color Picker</span>
                             </span>
                         </div>
                     </div>
@@ -460,7 +464,241 @@
     <script>
         const auth = firebase.auth();
 
+        /* --- TRANSLATIONS DICTIONARY --- */
+        const translations = {
+            'English (US)': {
+                digital_store: "Digital Store",
+                system_op: "System Operational",
+                hero_title: "Beyond Limits.<br><span class=\"text-gradient-white\">Krytex Delivery.</span>",
+                search_placeholder: "Search for products...",
+                instant_del: "Instant Delivery",
+                secure_pay: "Secure Payment",
+                support_247: "24/7 Support",
+                cat_all: "All",
+                cat_subs: "Subscriptions",
+                cat_credits: "Credits & Coins",
+                no_results: "No products found matching your search.",
+                faq_title: "Frequently Asked Questions",
+                faq_subtitle: "Common questions about our services and delivery.",
+                faq_q1: "How do I receive my product?",
+                faq_a1: "Most products are delivered instantly via Stripe email confirmation. For specific accounts, please open a ticket on our Discord server after purchase.",
+                faq_q2: "Are the accounts private?",
+                faq_a2: "Yes, all accounts sold (Netflix, Spotify, ChatGPT) are completely private and personal. You can change the password and customize them.",
+                faq_q3: "What if I have an issue?",
+                faq_a3: "We offer 24/7 support via Discord. Just open a ticket and one of our staff members will assist you immediately.",
+                faq_q4: "Do you offer refunds?",
+                faq_a4: "Refunds are provided only if the product is defective and we cannot provide a replacement within 24 hours.",
+                join_discord: "Join Support Server",
+                need_help: "Need personalized help? Open a ticket instantly.",
+                info_title: "Secure Checkout",
+                info_step1: "Select your product.",
+                info_step2: "You will be redirected to secure payment.",
+                info_step3: "After payment, join Discord for support if needed.",
+                info_stripe: "Secure payment with Stripe",
+                info_btn: "Enter Shop",
+                wait_title: "Order Preparation",
+                wait_info: "Read while waiting:",
+                wait_li1: "You will be redirected to Stripe.",
+                wait_li2: "Take a screenshot of the receipt.",
+                wait_li3: "Join Discord and open a ticket.",
+                wait_li4: "Send the screenshot to claim.",
+                wait_sec: "Seconds remaining",
+                wait_btn_wait: "Wait...",
+                wait_btn_pay: "Proceed to Payment",
+                auth_welcome: "Welcome Back",
+                auth_username: "Username",
+                auth_password: "Password",
+                auth_signin: "Sign In",
+                auth_google: "Continue with Google",
+                auth_no_acc: "Don't have an account?",
+                auth_register: "Register",
+                auth_create: "Create Account",
+                auth_already: "Already have an account?",
+                settings_title: "Settings",
+                set_general: "General",
+                set_orders: "Order History",
+                set_appearance: "Appearance",
+                logout: "Logout",
+                set_gen_title: "General Settings",
+                set_email_notif: "Email Notifications",
+                set_newsletter: "Newsletter",
+                set_privacy: "Privacy Mode",
+                set_security: "Security",
+                set_change_pass: "Change Password",
+                set_orders_title: "Order History",
+                no_orders: "No orders found.",
+                set_trending: "Trending Colors",
+                set_all_colors: "All Colors",
+                set_pick_color: "Pick any color from the spectrum.",
+                set_open_picker: "Open Color Picker",
+                login_btn_nav: "Login / Register",
+                welcome_nav: "Welcome,"
+            },
+            'Italiano': {
+                digital_store: "Negozio Digitale",
+                system_op: "Sistema Operativo",
+                hero_title: "Oltre i Limiti.<br><span class=\"text-gradient-white\">Consegna Krytex.</span>",
+                search_placeholder: "Cerca prodotti...",
+                instant_del: "Consegna Istantanea",
+                secure_pay: "Pagamento Sicuro",
+                support_247: "Supporto 24/7",
+                cat_all: "Tutti",
+                cat_subs: "Abbonamenti",
+                cat_credits: "Crediti & Monete",
+                no_results: "Nessun prodotto trovato.",
+                faq_title: "Domande Frequenti",
+                faq_subtitle: "Domande comuni sui nostri servizi e consegne.",
+                faq_q1: "Come ricevo il mio prodotto?",
+                faq_a1: "La maggior parte dei prodotti viene consegnata istantaneamente via email da Stripe. Per account specifici, apri un ticket sul nostro Discord.",
+                faq_q2: "Gli account sono privati?",
+                faq_a2: "Sì, tutti gli account venduti (Netflix, Spotify, ChatGPT) sono completamente privati e personali. Puoi cambiare password e personalizzarli.",
+                faq_q3: "E se ho un problema?",
+                faq_a3: "Offriamo supporto 24/7 su Discord. Apri un ticket e uno staffer ti aiuterà immediatamente.",
+                faq_q4: "Offrite rimborsi?",
+                faq_a4: "I rimborsi sono forniti solo se il prodotto è difettoso e non possiamo fornire una sostituzione entro 24 ore.",
+                join_discord: "Entra nel Server",
+                need_help: "Serve aiuto personalizzato? Apri un ticket.",
+                info_title: "Checkout Sicuro",
+                info_step1: "Seleziona il tuo prodotto.",
+                info_step2: "Verrai reindirizzato al pagamento sicuro.",
+                info_step3: "Dopo il pagamento, entra su Discord per supporto.",
+                info_stripe: "Pagamento sicuro con Stripe",
+                info_btn: "Entra nello Shop",
+                wait_title: "Preparazione Ordine",
+                wait_info: "Leggi mentre attendi:",
+                wait_li1: "Verrai reindirizzato a Stripe.",
+                wait_li2: "Fai uno screenshot della ricevuta.",
+                wait_li3: "Entra su Discord e apri un ticket.",
+                wait_li4: "Invia lo screen per riscattare.",
+                wait_sec: "Secondi rimanenti",
+                wait_btn_wait: "Attendere...",
+                wait_btn_pay: "Procedi al Pagamento",
+                auth_welcome: "Bentornato",
+                auth_username: "Nome Utente",
+                auth_password: "Password",
+                auth_signin: "Accedi",
+                auth_google: "Continua con Google",
+                auth_no_acc: "Non hai un account?",
+                auth_register: "Registrati",
+                auth_create: "Crea Account",
+                auth_already: "Hai già un account?",
+                settings_title: "Impostazioni",
+                set_general: "Generale",
+                set_orders: "Storico Ordini",
+                set_appearance: "Aspetto",
+                logout: "Esci",
+                set_gen_title: "Impostazioni Generali",
+                set_email_notif: "Notifiche Email",
+                set_newsletter: "Newsletter",
+                set_privacy: "Modalità Privacy",
+                set_security: "Sicurezza",
+                set_change_pass: "Cambia Password",
+                set_orders_title: "Storico Ordini",
+                no_orders: "Nessun ordine trovato.",
+                set_trending: "Colori di Tendenza",
+                set_all_colors: "Tutti i Colori",
+                set_pick_color: "Scegli un colore dallo spettro.",
+                set_open_picker: "Apri Selettore Colore",
+                login_btn_nav: "Accedi / Registrati",
+                welcome_nav: "Benvenuto,"
+            },
+            'Español': {
+                digital_store: "Tienda Digital",
+                system_op: "Sistema Operativo",
+                hero_title: "Más allá de los límites.<br><span class=\"text-gradient-white\">Entrega Krytex.</span>",
+                search_placeholder: "Buscar productos...",
+                instant_del: "Entrega Instantánea",
+                secure_pay: "Pago Seguro",
+                support_247: "Soporte 24/7",
+                cat_all: "Todos",
+                cat_subs: "Suscripciones",
+                cat_credits: "Créditos y Monedas",
+                no_results: "No se encontraron productos.",
+                faq_title: "Preguntas Frecuentes",
+                faq_subtitle: "Preguntas comunes sobre nuestros servicios.",
+                faq_q1: "¿Cómo recibo mi producto?",
+                faq_a1: "La mayoría de los productos se entregan al instante por correo electrónico de Stripe. Para cuentas específicas, abra un ticket en Discord.",
+                faq_q2: "¿Las cuentas son privadas?",
+                faq_a2: "Sí, todas las cuentas vendidas (Netflix, Spotify, ChatGPT) son completamente privadas y personales.",
+                faq_q3: "¿Y si tengo un problema?",
+                faq_a3: "Ofrecemos soporte 24/7 en Discord. Simplemente abra un ticket y nuestro personal lo ayudará.",
+                faq_q4: "¿Ofrecen reembolsos?",
+                faq_a4: "Los reembolsos se proporcionan solo si el producto es defectuoso y no podemos reemplazarlo en 24 horas.",
+                join_discord: "Únete al Servidor",
+                need_help: "¿Necesitas ayuda? Abre un ticket.",
+                info_title: "Pago Seguro",
+                info_step1: "Selecciona tu producto.",
+                info_step2: "Serás redirigido al pago seguro.",
+                info_step3: "Después del pago, únete a Discord.",
+                info_stripe: "Pago seguro con Stripe",
+                info_btn: "Entrar a la Tienda",
+                wait_title: "Preparando Pedido",
+                wait_info: "Lee mientras esperas:",
+                wait_li1: "Serás redirigido a Stripe.",
+                wait_li2: "Toma una captura del recibo.",
+                wait_li3: "Únete a Discord y abre un ticket.",
+                wait_li4: "Envía la captura para reclamar.",
+                wait_sec: "Segundos restantes",
+                wait_btn_wait: "Esperar...",
+                wait_btn_pay: "Proceder al Pago",
+                auth_welcome: "Bienvenido",
+                auth_username: "Nombre de usuario",
+                auth_password: "Contraseña",
+                auth_signin: "Iniciar Sesión",
+                auth_google: "Continuar con Google",
+                auth_no_acc: "¿No tienes cuenta?",
+                auth_register: "Registrarse",
+                auth_create: "Crear Cuenta",
+                auth_already: "¿Ya tienes cuenta?",
+                settings_title: "Ajustes",
+                set_general: "General",
+                set_orders: "Historial",
+                set_appearance: "Apariencia",
+                logout: "Cerrar Sesión",
+                set_gen_title: "Ajustes Generales",
+                set_email_notif: "Notificaciones Email",
+                set_newsletter: "Boletín",
+                set_privacy: "Modo Privacidad",
+                set_security: "Seguridad",
+                set_change_pass: "Cambiar Contraseña",
+                set_orders_title: "Historial de Pedidos",
+                no_orders: "No se encontraron pedidos.",
+                set_trending: "Colores Tendencia",
+                set_all_colors: "Todos los Colores",
+                set_pick_color: "Elige cualquier color.",
+                set_open_picker: "Abrir Selector de Color",
+                login_btn_nav: "Acceso / Registro",
+                welcome_nav: "Hola,"
+            }
+        };
+
         /* --- UTILS --- */
+        let currentLang = 'English (US)';
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            if (!t) return;
+
+            // Update simple text keys
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (t[key]) {
+                    if(el.tagName === 'INPUT' && el.type === 'text') el.placeholder = t[key];
+                    else el.innerHTML = t[key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            // Re-render auth UI to update dynamic text
+            updateAuthUI();
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -495,6 +733,11 @@
             const selected = el.parentElement.previousElementSibling;
             selected.innerHTML = value;
             toggleSelect(selected);
+            
+            // Check if this is the language selector
+            if (['English (US)', 'Italiano', 'Español'].includes(value)) {
+                updateLanguage(value);
+            }
         }
 
         // Close select if clicked outside
@@ -674,7 +917,9 @@
             const myOrders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS + '_' + currentUser.uid) || '[]');
             
             if (myOrders.length === 0) {
-                listContainer.innerHTML = '<div class="text-center py-10 text-gray-500 text-sm flex flex-col items-center"><i class="fa-solid fa-box-open text-2xl mb-2"></i>No orders found.</div>';
+                const t = translations[currentLang];
+                const noOrd = t ? t.no_orders : "No orders found.";
+                listContainer.innerHTML = `<div class="text-center py-10 text-gray-500 text-sm flex flex-col items-center"><i class="fa-solid fa-box-open text-2xl mb-2"></i>${noOrd}</div>`;
                 return;
             }
 
@@ -699,13 +944,20 @@
         /* --- UI UPDATES --- */
         function updateAuthUI() {
             const container = document.getElementById('auth-container');
+            const t = translations[currentLang];
+            
             if (currentUser) {
                 const displayName = currentUser.displayName || currentUser.email.split('@')[0];
                 const initial = displayName.charAt(0).toUpperCase();
                 const displayEmail = currentUser.email;
-                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
+                const welcomeText = t ? t.welcome_nav : "Welcome,";
+                const logoutText = t ? t.logout : "Logout";
+                const settingText = t ? t.settings_title : "Settings";
+
+                container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">${welcomeText}</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> ${settingText}</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> ${logoutText}</button></div></div>`;
             } else {
-                container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
+                const loginText = t ? t.login_btn_nav : "Login / Register";
+                container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">${loginText}</button>`;
             }
         }
         function toggleUserDropdown() { const dd = document.getElementById('user-dropdown'); if(dd) dd.classList.toggle('active'); }
@@ -714,10 +966,11 @@
         let authModalTimeout;
         function openLoginModal() { 
             authMode = 'login'; 
-            document.getElementById('auth-title').innerText = 'Welcome Back'; 
-            document.getElementById('auth-btn-text').innerText = 'Sign In'; 
-            document.getElementById('auth-switch-text').innerText = "Don't have an account?"; 
-            document.getElementById('auth-switch-btn').innerText = 'Register'; 
+            const t = translations[currentLang];
+            document.getElementById('auth-title').innerText = t ? t.auth_welcome : 'Welcome Back'; 
+            document.getElementById('auth-btn-text').innerText = t ? t.auth_signin : 'Sign In'; 
+            document.getElementById('auth-switch-text').innerText = t ? t.auth_no_acc : "Don't have an account?"; 
+            document.getElementById('auth-switch-btn').innerText = t ? t.auth_register : 'Register'; 
             document.getElementById('auth-error').classList.add('hidden'); 
             document.getElementById('auth-username-container').classList.add('hidden');
             document.getElementById('auth-username').required = false;
@@ -736,23 +989,23 @@
         function toggleAuthMode() { 
             authMode = authMode === 'login' ? 'register' : 'login'; 
             document.getElementById('auth-error').classList.add('hidden'); 
+            const t = translations[currentLang];
             if (authMode === 'login') { 
-                document.getElementById('auth-title').innerText = 'Welcome Back'; 
-                document.getElementById('auth-btn-text').innerText = 'Sign In'; 
-                document.getElementById('auth-switch-text').innerText = "Don't have an account?"; 
-                document.getElementById('auth-switch-btn').innerText = 'Register'; 
+                document.getElementById('auth-title').innerText = t ? t.auth_welcome : 'Welcome Back'; 
+                document.getElementById('auth-btn-text').innerText = t ? t.auth_signin : 'Sign In'; 
+                document.getElementById('auth-switch-text').innerText = t ? t.auth_no_acc : "Don't have an account?"; 
+                document.getElementById('auth-switch-btn').innerText = t ? t.auth_register : 'Register'; 
                 document.getElementById('auth-username-container').classList.add('hidden');
                 document.getElementById('auth-username').required = false;
             } else { 
-                document.getElementById('auth-title').innerText = 'Create Account'; 
-                document.getElementById('auth-btn-text').innerText = 'Register Now'; 
-                document.getElementById('auth-switch-text').innerText = "Already have an account?"; 
-                document.getElementById('auth-switch-btn').innerText = 'Login'; 
+                document.getElementById('auth-title').innerText = t ? t.auth_create : 'Create Account'; 
+                document.getElementById('auth-btn-text').innerText = t ? t.auth_register : 'Register Now'; 
+                document.getElementById('auth-switch-text').innerText = t ? t.auth_already : "Already have an account?"; 
+                document.getElementById('auth-switch-btn').innerText = t ? t.auth_signin : 'Login'; 
                 document.getElementById('auth-username-container').classList.remove('hidden');
                 document.getElementById('auth-username').required = true;
             } 
         }
-        function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); switchTab('general'); renderOrdersHistory(); }
 
         function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
         function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
@@ -772,6 +1025,10 @@
                 if(product.category === 'crediti') accentGradient = 'from-gray-600/20 to-gray-900/5';
                 if(product.category === 'abbonamenti') accentGradient = 'from-gray-500/20 to-gray-900/5';
                 let priceDisplay, buttonDisplay;
+                
+                const t = translations[currentLang];
+                const btnText = t ? t.wait_btn_wait : "Wait..."; 
+                
                 if (product.soldOut) {
                     priceDisplay = `<span class="font-display font-bold text-xl text-red-600 tracking-tight">SOLD OUT</span>`;
                     buttonDisplay = `<button disabled class="w-8 h-8 rounded-full bg-white/10 text-gray-500 cursor-not-allowed flex items-center justify-center"><i class="fa-solid fa-ban text-xs"></i></button>`;
@@ -801,10 +1058,15 @@
             const btn = document.getElementById('btn-proceed-payment');
             const timerDisplay = document.getElementById('countdown-timer');
             let timeLeft = 20;
+            
+            const t = translations[currentLang];
+            const waitText = t ? t.wait_btn_wait : "Wait...";
+            const payText = t ? t.wait_btn_pay : "Proceed to Payment";
+
             btn.disabled = true;
             btn.classList.add('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
             btn.classList.remove('bg-white', 'text-black', 'hover:bg-gray-200');
-            btn.innerHTML = '<span>Attendere...</span>';
+            btn.innerHTML = `<span>${waitText}</span>`;
             timerDisplay.innerText = timeLeft;
             try {
                 const formData = new FormData();
@@ -824,7 +1086,7 @@
                     btn.disabled = false;
                     btn.classList.remove('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
                     btn.classList.add('bg-white', 'text-black', 'hover:bg-gray-200');
-                    btn.innerHTML = '<span>Procedi al Pagamento</span> <i class="fa-solid fa-arrow-right"></i>';
+                    btn.innerHTML = `<span>${payText}</span> <i class="fa-solid fa-arrow-right"></i>`;
                     btn.onclick = function() {
                         saveOrderLocally(currentProductName, currentProductPrice);
                         window.open(currentStripeLink, '_blank');
