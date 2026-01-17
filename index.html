@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora | Digital Goods</title>
+    <title>Krytex | Digital Goods</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -62,11 +62,10 @@
     <nav class="sticky top-0 z-50 glass-panel border-b-0 border-b-white/5">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.reload()">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white to-gray-800 flex items-center justify-center shadow-lg shadow-white/10 group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-moon text-black text-sm"></i>
-                </div>
+                <img src="cropped_circle_image.png" alt="Krytex Logo" class="w-10 h-10 rounded-full shadow-lg shadow-white/10 group-hover:scale-105 transition-transform object-cover">
+                
                 <div class="flex flex-col">
-                    <span class="font-display font-bold text-xl tracking-tight leading-none text-white">NEXORA<span class="text-gray-400">.</span></span>
+                    <span class="font-display font-bold text-xl tracking-tight leading-none text-white">KRYTEX<span class="text-gray-400">.</span></span>
                     <span class="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-medium group-hover:text-white transition-colors">Digital Store</span>
                 </div>
             </div>
@@ -83,7 +82,7 @@
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                 <span class="text-xs font-medium text-gray-300 tracking-wide uppercase">System Operational</span>
             </div>
-            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">Beyond Limits.<br><span class="text-gradient-white">Nexora Delivery.</span></h1>
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">Beyond Limits.<br><span class="text-gradient-white">Krytex Delivery.</span></h1>
             
             <div class="relative max-w-md mx-auto mb-10 group">
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -170,7 +169,6 @@
                 </div>
             </div>
         </div>
-        
         <div class="text-center mt-12 flex flex-col items-center gap-3">
             <a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="inline-flex items-center gap-3 bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold py-3 px-8 rounded-xl transition-all shadow-[0_0_20px_rgba(88,101,242,0.3)] hover:shadow-[0_0_30px_rgba(88,101,242,0.5)] transform hover:-translate-y-1">
                 <i class="fa-brands fa-discord text-xl"></i>
@@ -182,7 +180,7 @@
 
     <footer class="border-t border-white/5 bg-black/40 backdrop-blur-lg mt-auto">
         <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"><span class="font-display font-bold tracking-tight">NEXORA<span class="text-white">.</span></span><span class="text-sm text-gray-600">© 2025</span></div>
+            <div class="flex items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"><span class="font-display font-bold tracking-tight">KRYTEX<span class="text-white">.</span></span><span class="text-sm text-gray-600">© 2025</span></div>
             <div class="flex gap-6"><a href="https://discord.gg/t3GTH2SnJH" target="_blank" class="text-gray-500 hover:text-[#5865F2] transition-colors"><i class="fa-brands fa-discord text-xl"></i></a></div>
         </div>
     </footer>
@@ -366,7 +364,7 @@
                     saveUser(newUser);
                     currentUser = newUser;
                     localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(currentUser));
-                    showToast('Welcome to Nexora!');
+                    showToast('Welcome to Krytex!');
                 } else {
                     const users = getUsers();
                     const user = users.find(u => u.email === email && u.password === pass);
