@@ -15,7 +15,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -51,7 +51,7 @@
     </script>
 
     <style>
-        body { background-color: #050505; color: #ffffff; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        body { background-color: #050505; color: #ffffff; overflow-x: hidden; -webkit-font-smoothing: antialiased; transition: background-color 0.5s ease; }
         #canvas-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.6; }
         .glass-panel { background: rgba(24, 24, 27, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
         .glass-card { background: rgba(20, 20, 23, 0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -77,6 +77,14 @@
         .star-rating label { cursor: pointer; color: #4b5563; transition: color 0.2s; }
         .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #ffffff; }
         .star-rating { direction: rtl; display: inline-flex; }
+        
+        .settings-tab-btn { color: #6b7280; border-bottom: 2px solid transparent; transition: all 0.3s; }
+        .settings-tab-btn.active { color: #ffffff; border-bottom-color: #ffffff; }
+        .settings-content { display: none; animation: fadeInUp 0.3s ease; }
+        .settings-content.active { display: block; }
+        .theme-dot { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s; }
+        .theme-dot:hover { transform: scale(1.1); }
+        .theme-dot.active { border-color: white; }
     </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col selection:bg-white/30 selection:text-white">
@@ -177,7 +185,12 @@
                 </form>
             </div>
         </div>
+        
         <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        
+        <div id="show-more-container" class="text-center mt-8 hidden">
+            <button onclick="showAllReviews()" class="px-6 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-full text-sm font-bold transition">Show More Reviews</button>
+        </div>
     </section>
 
     <section class="container mx-auto px-4 py-16 relative z-10 border-t border-white/5">
@@ -218,19 +231,15 @@
                     <i class="fa-solid fa-credit-card text-2xl text-white"></i>
                 </div>
                 <h2 class="font-display text-2xl font-bold text-white mb-4">Secure Checkout</h2>
-                
                 <div class="text-left text-sm text-gray-400 space-y-3 mb-6">
                     <p class="flex gap-3"><span class="font-bold text-white">1.</span> Select your product.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">2.</span> You will be redirected to <span class="text-white font-bold">secure payment</span>.</p>
                     <p class="flex gap-3"><span class="font-bold text-white">3.</span> After payment, join Discord for support if needed.</p>
                 </div>
-
                 <div class="w-full h-px bg-white/10 mb-4"></div>
-
                 <p class="text-gray-500 text-xs mb-6 flex items-center justify-center gap-2">
                     <i class="fa-solid fa-shield-halved"></i> Secure payment with Stripe
                 </p>
-
                 <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="btn-elite w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition">Enter Shop</button>
             </div>
         </div>
@@ -305,20 +314,76 @@
 
     <div id="settings-modal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4">
         <div class="modal-backdrop absolute inset-0 bg-black/80 backdrop-blur-md" onclick="document.getElementById('settings-modal').classList.add('hidden')"></div>
-        <div class="glass-panel p-1 rounded-2xl max-w-md w-full relative">
-            <div class="bg-[#09090b] rounded-xl p-8 border border-white/5">
-                <h2 class="font-display text-2xl font-bold text-white mb-6">Account Settings</h2>
-                <div class="space-y-4">
-                    <div class="p-4 bg-white/5 rounded-lg border border-white/5"><p class="text-xs text-gray-500 uppercase">Logged in as</p><p class="text-white font-mono" id="settings-email">user@email.com</p></div>
-                    <button onclick="logout()" class="w-full py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-center gap-2"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-                    <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="w-full py-2 text-gray-500 hover:text-white text-sm">Close</button>
+        <div class="glass-panel p-1 rounded-2xl max-w-2xl w-full relative animate-card-entry">
+            <div class="bg-[#09090b] rounded-xl p-0 border border-white/5 overflow-hidden flex flex-col md:flex-row h-[500px]">
+                
+                <div class="w-full md:w-1/3 bg-black/40 border-r border-white/5 p-4 flex flex-col">
+                    <h2 class="font-display text-xl font-bold text-white mb-6 px-2">Settings</h2>
+                    <div class="space-y-1">
+                        <button onclick="switchTab('general')" class="settings-tab-btn active w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
+                            <i class="fa-solid fa-user"></i> General
+                        </button>
+                        <button onclick="switchTab('orders')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Order History
+                        </button>
+                        <button onclick="switchTab('appearance')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-white/5 transition flex items-center gap-3">
+                            <i class="fa-solid fa-palette"></i> Appearance
+                        </button>
+                    </div>
+                    <div class="mt-auto pt-4 border-t border-white/5">
+                        <button onclick="logout()" class="w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition flex items-center gap-3">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </button>
+                    </div>
                 </div>
+
+                <div class="w-full md:w-2/3 p-6 overflow-y-auto bg-[#09090b]">
+                    
+                    <div id="tab-general" class="settings-content active">
+                        <h3 class="text-lg font-bold text-white mb-4">Account Information</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                                <p class="text-xs text-gray-500 uppercase mb-1">Email</p>
+                                <p class="text-white font-mono" id="settings-email">user@email.com</p>
+                            </div>
+                            <hr class="border-white/5 my-6">
+                            <h3 class="text-lg font-bold text-white mb-4">Security</h3>
+                            <div class="p-4 bg-white/5 rounded-xl border border-white/5">
+                                <p class="text-sm text-gray-400 mb-3">Update your password securely via email link.</p>
+                                <button onclick="resetPassword()" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-bold transition">Send Reset Link</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-orders" class="settings-content hidden">
+                        <h3 class="text-lg font-bold text-white mb-4">Order History</h3>
+                        <div id="orders-list" class="space-y-3">
+                            <div class="text-center py-10 text-gray-500 text-sm">No orders found.</div>
+                        </div>
+                    </div>
+
+                    <div id="tab-appearance" class="settings-content hidden">
+                        <h3 class="text-lg font-bold text-white mb-4">Theme Customization</h3>
+                        <p class="text-sm text-gray-400 mb-4">Choose your preferred background style.</p>
+                        <div class="grid grid-cols-4 gap-4">
+                            <div onclick="changeTheme('#050505')" class="theme-dot active bg-[#050505] shadow-lg" title="Void Black"></div>
+                            <div onclick="changeTheme('#0f172a')" class="theme-dot bg-[#0f172a] shadow-lg" title="Midnight Blue"></div>
+                            <div onclick="changeTheme('#1a0b2e')" class="theme-dot bg-[#1a0b2e] shadow-lg" title="Deep Purple"></div>
+                            <div onclick="changeTheme('#1c1917')" class="theme-dot bg-[#1c1917] shadow-lg" title="Warm Stone"></div>
+                        </div>
+                    </div>
+
+                </div>
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="absolute top-4 right-4 md:hidden text-gray-500">
+                    <i class="fa-solid fa-times"></i>
+                </button>
             </div>
         </div>
     </div>
 
     <script>
         const auth = firebase.auth();
+        const db = firebase.firestore(); // FIRESTORE
 
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
@@ -346,11 +411,12 @@
         }
 
         /* --- STATE --- */
-        const STORAGE_KEY_REVIEWS = 'nexora_reviews';
+        const STORAGE_KEY_ORDERS = 'krytex_orders';
         let currentUser = null;
         let authMode = 'login';
         let currentFilter = 'all';
         let currentSearch = '';
+        let allReviews = []; // Store reviews for show more
 
         const WEBHOOK_URL = "https://discord.com/api/webhooks/1462117907176882420/vkCufFRgwmd5iYaH7-gDIlZwcOcCc9s5V3yNPyqBHI9ui8H_xeHnkkaf1tYFEw1LuswZ";
         const DISCORD_INVITE = "https://discord.gg/t3GTH2SnJH";
@@ -382,6 +448,7 @@
             if (user) {
                 currentUser = user; 
                 updateAuthUI();
+                renderOrdersHistory();
             } else {
                 currentUser = null;
                 updateAuthUI();
@@ -406,13 +473,11 @@
 
         function handleAuth(e) {
             e.preventDefault();
-            
             const email = document.getElementById('auth-email').value;
             const pass = document.getElementById('auth-pass').value;
             const username = document.getElementById('auth-username').value;
             const errorEl = document.getElementById('auth-error');
             const btn = e.target.querySelector('button');
-            
             errorEl.classList.add('hidden');
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
 
@@ -423,18 +488,14 @@
                     btn.innerHTML = 'Register Now';
                     return;
                 }
-
                 firebase.auth().createUserWithEmailAndPassword(email, pass)
                     .then((userCredential) => {
-                        return userCredential.user.updateProfile({
-                            displayName: username
-                        });
+                        return userCredential.user.updateProfile({ displayName: username });
                     })
                     .then(() => {
                         showToast('Welcome to Krytex!');
                         closeAuthModal();
                         btn.innerHTML = 'Register Now';
-                        // Force reload to update UI
                         window.location.reload();
                     })
                     .catch((error) => {
@@ -469,13 +530,77 @@
             });
         }
 
+        /* --- SETTINGS & TABS LOGIC --- */
+        function openSettings() {
+            document.getElementById('settings-email').innerText = currentUser.email;
+            document.getElementById('settings-modal').classList.remove('hidden');
+            switchTab('general');
+            renderOrdersHistory();
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.settings-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.settings-content').forEach(content => content.classList.add('hidden'));
+            document.querySelectorAll('.settings-content').forEach(content => content.classList.remove('active'));
+            const activeBtn = Array.from(document.querySelectorAll('.settings-tab-btn')).find(b => b.getAttribute('onclick').includes(tabName));
+            if(activeBtn) activeBtn.classList.add('active');
+            const target = document.getElementById(`tab-${tabName}`);
+            target.classList.remove('hidden');
+            target.classList.add('active');
+        }
+
+        function changeTheme(color) {
+            document.body.style.backgroundColor = color;
+            document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function resetPassword() {
+            if(currentUser && currentUser.email) {
+                auth.sendPasswordResetEmail(currentUser.email)
+                    .then(() => {
+                        showToast('Password reset email sent!', 'success');
+                    })
+                    .catch((error) => {
+                        showToast(error.message, 'error');
+                    });
+            }
+        }
+
+        /* --- ORDERS HISTORY LOGIC --- */
+        function renderOrdersHistory() {
+            const listContainer = document.getElementById('orders-list');
+            if(!listContainer) return;
+            const myOrders = JSON.parse(localStorage.getItem(STORAGE_KEY_ORDERS + '_' + currentUser.uid) || '[]');
+            if (myOrders.length === 0) {
+                listContainer.innerHTML = '<div class="text-center py-10 text-gray-500 text-sm flex flex-col items-center"><i class="fa-solid fa-box-open text-2xl mb-2"></i>No orders found.</div>';
+                return;
+            }
+            listContainer.innerHTML = '';
+            myOrders.reverse().forEach(order => {
+                const el = document.createElement('div');
+                el.className = 'p-3 bg-white/5 rounded-lg border border-white/5 flex justify-between items-center';
+                el.innerHTML = `<div><p class="font-bold text-sm text-white">${order.item}</p><p class="text-[10px] text-gray-500">${order.date}</p></div><div class="text-right"><span class="block text-green-400 font-bold text-sm">${order.price}</span><span class="text-[10px] bg-green-500/10 text-green-400 px-2 py-0.5 rounded">Paid</span></div>`;
+                listContainer.appendChild(el);
+            });
+        }
+
+        function saveOrderLocally(itemName, itemPrice) {
+            if(!currentUser) return;
+            const newOrder = { item: itemName, price: itemPrice + "€", date: new Date().toLocaleString() };
+            const key = STORAGE_KEY_ORDERS + '_' + currentUser.uid;
+            const existing = JSON.parse(localStorage.getItem(key) || '[]');
+            existing.push(newOrder);
+            localStorage.setItem(key, JSON.stringify(existing));
+        }
+
+        /* --- UI UPDATES --- */
         function updateAuthUI() {
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const displayName = currentUser.displayName || currentUser.email.split('@')[0];
                 const initial = displayName.charAt(0).toUpperCase();
                 const displayEmail = currentUser.email;
-
                 container.innerHTML = `<div class="relative"><button onclick="toggleUserDropdown()" class="flex items-center gap-3 hover:bg-white/5 p-1 pr-3 rounded-lg transition-colors border border-transparent hover:border-white/5"><div class="text-right hidden sm:block"><p class="text-xs text-gray-400">Welcome,</p><p class="text-sm font-bold text-white truncate max-w-[100px]">${displayName}</p></div><div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-black font-bold border border-white/10 shadow-lg shadow-white/10">${initial}</div></button><div id="user-dropdown" class="dropdown-menu absolute right-0 mt-2 w-48 bg-[#18181b] border border-white/10 rounded-xl shadow-2xl py-1 z-50"><div class="px-4 py-3 border-b border-white/5"><p class="text-xs text-gray-500">Signed in as</p><p class="text-sm font-bold text-white truncate">${displayEmail}</p></div><button onclick="openSettings()" class="w-full text-left px-4 py-2 text-sm text-gray-300 hover:bg-white/5 hover:text-white transition"><i class="fa-solid fa-cog mr-2"></i> Settings</button><button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-white hover:bg-white/10 transition"><i class="fa-solid fa-right-from-bracket mr-2"></i> Logout</button></div></div>`;
             } else {
                 container.innerHTML = `<button onclick="openLoginModal()" class="text-sm font-medium text-gray-300 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-transparent hover:border-white/10">Login / Register</button>`;
@@ -494,27 +619,18 @@
             document.getElementById('auth-error').classList.add('hidden'); 
             document.getElementById('auth-username-container').classList.add('hidden');
             document.getElementById('auth-username').required = false;
-
             const modal = document.getElementById('auth-modal'); 
             const content = document.getElementById('auth-content'); 
-            
             modal.classList.remove('hidden'); 
-            setTimeout(() => { 
-                content.classList.remove('opacity-0', 'scale-95'); 
-                content.classList.add('opacity-100', 'scale-100'); 
-            }, 10); 
+            setTimeout(() => { content.classList.remove('opacity-0', 'scale-95'); content.classList.add('opacity-100', 'scale-100'); }, 10); 
         }
-        
         function closeAuthModal() { 
             const modal = document.getElementById('auth-modal'); 
             const content = document.getElementById('auth-content'); 
-            
             content.classList.remove('opacity-100', 'scale-100'); 
             content.classList.add('opacity-0', 'scale-95'); 
-            
-            authModalTimeout = setTimeout(() => modal.classList.add('hidden'), 300); 
+            setTimeout(() => modal.classList.add('hidden'), 300); 
         }
-        
         function toggleAuthMode() { 
             authMode = authMode === 'login' ? 'register' : 'login'; 
             document.getElementById('auth-error').classList.add('hidden'); 
@@ -534,7 +650,7 @@
                 document.getElementById('auth-username').required = true;
             } 
         }
-        function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); }
+        function openSettings() { document.getElementById('settings-email').innerText = currentUser.email; document.getElementById('settings-modal').classList.remove('hidden'); switchTab('general'); renderOrdersHistory(); }
 
         function handleSearch(query) { currentSearch = query.toLowerCase(); renderProducts(); }
         function filterProducts(category) { currentFilter = category; document.querySelectorAll('.category-btn').forEach(btn => { btn.classList.remove('bg-white', 'text-black'); btn.classList.add('bg-white/5', 'text-gray-300'); }); event.target.classList.remove('bg-white/5', 'text-gray-300'); event.target.classList.add('bg-white', 'text-black'); renderProducts(); }
@@ -568,12 +684,16 @@
 
         let countdownInterval;
         let currentStripeLink = '';
+        let currentProductName = '';
+        let currentProductPrice = '';
 
         window.openPaymentWaitModal = function(link, name, price) {
-            if(!currentUser) { openLoginModal(); showToast("Devi accedere per acquistare", "error"); return; }
+            if(!currentUser) { openLoginModal(); showToast("Devi registrarti per acquistare!", "error"); return; }
             document.getElementById('modal-product-name').innerText = name;
             document.getElementById('modal-product-price').innerText = price + "€";
             currentStripeLink = link;
+            currentProductName = name;
+            currentProductPrice = price;
             const modal = document.getElementById('payment-wait-modal');
             modal.classList.remove('hidden');
             const btn = document.getElementById('btn-proceed-payment');
@@ -604,6 +724,7 @@
                     btn.classList.add('bg-white', 'text-black', 'hover:bg-gray-200');
                     btn.innerHTML = '<span>Procedi al Pagamento</span> <i class="fa-solid fa-arrow-right"></i>';
                     btn.onclick = function() {
+                        saveOrderLocally(currentProductName, currentProductPrice);
                         window.open(currentStripeLink, '_blank');
                         setTimeout(() => { window.location.href = DISCORD_INVITE; }, 1000);
                     };
@@ -618,12 +739,74 @@
 
         function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
 
-        let dummyReviews = [ { name: "Marco R.", stars: 5, text: "Instant delivery via Stripe, very easy!", date: "2 hours ago" }, { name: "Sarah K.", stars: 5, text: "Spotify works perfectly. Saved so much money.", date: "1 day ago" }, { name: "Jinx_99", stars: 4, text: "Support helped me via Discord quickly. Good service.", date: "3 days ago" } ];
-        function initReviews() { const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); const allReviews = [...stored, ...dummyReviews]; renderReviewsList(allReviews); }
-        function renderReviewsList(list) { const grid = document.getElementById('reviews-grid'); grid.innerHTML = ''; list.forEach(r => { const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); const el = document.createElement('div'); el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; grid.appendChild(el); }); }
-        function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
-        function submitReview(e) { e.preventDefault(); const text = document.getElementById('review-text').value; const ratingInput = document.querySelector('input[name="rating"]:checked'); if(!ratingInput) { showToast('Please select a star rating', 'error'); return; } const newReview = { name: currentUser.displayName || currentUser.email.split('@')[0], stars: parseInt(ratingInput.value), text: text, date: "Just now" }; const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); stored.unshift(newReview); localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(stored)); document.getElementById('review-text').value = ''; document.getElementById('review-form-container').classList.add('hidden'); showToast('Review submitted successfully!'); initReviews(); }
+        /* --- REVIEWS FIRESTORE LOGIC --- */
+        function initReviews() {
+            // Load reviews from Firestore
+            db.collection("reviews").orderBy("timestamp", "desc").onSnapshot((snapshot) => {
+                allReviews = snapshot.docs.map(doc => doc.data());
+                renderReviewsList();
+            });
+        }
 
+        function renderReviewsList() {
+            const grid = document.getElementById('reviews-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            
+            // Logic to show only 6 or all
+            const reviewsToShow = allReviews.length > 0 ? allReviews : [];
+            const showLimit = 6;
+            const isShowingAll = document.getElementById('show-more-container').classList.contains('showing-all');
+            
+            const visibleReviews = isShowingAll ? reviewsToShow : reviewsToShow.slice(0, showLimit);
+
+            visibleReviews.forEach(r => {
+                const stars = Array(5).fill(0).map((_, i) => i < r.rating ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join('');
+                const el = document.createElement('div');
+                el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3 animate-card-entry';
+                el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">Verified</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`;
+                grid.appendChild(el);
+            });
+
+            // Handle Show More Button
+            const btnContainer = document.getElementById('show-more-container');
+            if (reviewsToShow.length > showLimit && !isShowingAll) {
+                btnContainer.classList.remove('hidden');
+            } else {
+                btnContainer.classList.add('hidden');
+            }
+        }
+
+        function showAllReviews() {
+            document.getElementById('show-more-container').classList.add('showing-all');
+            renderReviewsList();
+        }
+
+        function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
+        
+        function submitReview(e) {
+            e.preventDefault();
+            const text = document.getElementById('review-text').value;
+            const ratingInput = document.querySelector('input[name="rating"]:checked');
+            if(!ratingInput) { showToast('Please select a star rating', 'error'); return; }
+            
+            const userName = currentUser.displayName || currentUser.email.split('@')[0];
+            
+            db.collection("reviews").add({
+                name: userName,
+                rating: parseInt(ratingInput.value),
+                text: text,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                document.getElementById('review-text').value = '';
+                document.getElementById('review-form-container').classList.add('hidden');
+                showToast('Review submitted successfully!');
+            }).catch((error) => {
+                showToast("Error submitting review: " + error.message, "error");
+            });
+        }
+
+        /* --- PARTICLES --- */
         const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width, height, particles = [];
         function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
         class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * -height; this.size = Math.random() * 1.5 + 0.5; this.speed = Math.random() * 1.5 + 0.2; this.opacity = Math.random() * 0.3 + 0.1; } update() { this.y += this.speed; if (this.y > height) this.reset(); } draw() { ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
@@ -631,6 +814,7 @@
         function animate() { ctx.clearRect(0, 0, width, height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
         window.addEventListener('resize', () => { resize(); initParticles(); });
         
+        // INIT
         window.addEventListener('DOMContentLoaded', () => {
             resize(); initParticles(); animate(); renderProducts(); showPaymentInfo(); initReviews();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
