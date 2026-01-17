@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krytex</title>
+    <title>Krytex | Digital Goods</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -13,7 +13,6 @@
 
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
 
     <script>
         tailwind.config = {
@@ -211,18 +210,14 @@
             <button onclick="closePaymentWaitModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white transition z-50 p-2">
                 <i class="fa-solid fa-times text-xl"></i>
             </button>
-
             <div class="bg-[#09090b] rounded-xl p-8 border border-white/5 text-center relative overflow-hidden">
                 <h3 class="font-display text-2xl font-bold text-white mb-2">Preparazione Ordine</h3>
                 <div class="bg-white/5 rounded-lg p-4 mb-6 border border-white/10">
                     <p class="text-white font-bold text-lg" id="modal-product-name">Nome Prodotto</p>
                     <p class="text-gray-400 text-sm" id="modal-product-price">0.00€</p>
                 </div>
-
                 <div class="text-left bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 mb-6">
-                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:
-                    </p>
+                    <p class="text-xs font-bold text-blue-300 uppercase mb-2 flex items-center gap-2"><i class="fa-solid fa-info-circle"></i> Leggi mentre attendi:</p>
                     <ol class="text-xs text-gray-300 space-y-2 list-decimal pl-4">
                         <li>Verrai reindirizzato al pagamento sicuro <b>Stripe</b>.</li>
                         <li>Dopo aver pagato, fai uno <b>screenshot</b> della ricevuta.</li>
@@ -230,15 +225,11 @@
                         <li>Invia lo screen per riscattare il prodotto.</li>
                     </ol>
                 </div>
-
                 <div class="mb-6">
                     <div class="text-4xl font-display font-bold text-white animate-pulse" id="countdown-timer">20</div>
                     <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest">Secondi rimanenti</p>
                 </div>
-
-                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2">
-                    <span>Attendere...</span>
-                </button>
+                <button id="btn-proceed-payment" disabled class="w-full py-4 rounded-xl bg-white/10 text-gray-500 font-bold transition-all cursor-not-allowed flex items-center justify-center gap-2"><span>Attendere...</span></button>
             </div>
         </div>
     </div>
@@ -274,7 +265,7 @@
     </div>
 
     <script>
-        /* --- CONFIGURAZIONE FIREBASE (DATI REALI) --- */
+        /* --- CONFIGURAZIONE FIREBASE --- */
         const firebaseConfig = {
             apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
             authDomain: "krytex-b0f40.firebaseapp.com",
@@ -350,10 +341,9 @@
         ];
 
         /* --- FIREBASE AUTHENTICATION --- */
-        // Osserva i cambiamenti di stato (Login/Logout automatico e persistente)
         firebase.auth().onAuthStateChanged((user) => {
             if (user) {
-                currentUser = user; // Salva l'oggetto user di Firebase
+                currentUser = user; 
                 updateAuthUI();
             } else {
                 currentUser = null;
@@ -415,7 +405,6 @@
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const initial = currentUser.email.charAt(0).toUpperCase();
-                // Usa l'email di Firebase
                 const displayEmail = currentUser.email;
                 const displayName = displayEmail.split('@')[0];
 
@@ -462,23 +451,25 @@
             });
         }
 
-        /* --- NEW PAYMENT WAIT LOGIC (WITH X & INSTRUCTIONS) --- */
+        /* --- PAYMENT & BUTTON LOGIC --- */
         let countdownInterval;
         let currentStripeLink = '';
 
-        function openPaymentWaitModal(link, name, price) {
-            if(!currentUser) { openLoginModal(); showToast("Please login to purchase", "error"); return; }
+        // GLOBAL FUNCTION FOR BUTTON CLICK
+        window.openPaymentWaitModal = function(link, name, price) {
+            if(!currentUser) { 
+                openLoginModal(); 
+                showToast("Devi accedere per acquistare", "error"); 
+                return; 
+            }
             
-            // Set data
             document.getElementById('modal-product-name').innerText = name;
             document.getElementById('modal-product-price').innerText = price + "€";
             currentStripeLink = link;
 
-            // Show Modal
             const modal = document.getElementById('payment-wait-modal');
             modal.classList.remove('hidden');
 
-            // Reset Timer logic
             const btn = document.getElementById('btn-proceed-payment');
             const timerDisplay = document.getElementById('countdown-timer');
             let timeLeft = 20;
@@ -489,7 +480,6 @@
             btn.innerHTML = '<span>Attendere...</span>';
             timerDisplay.innerText = timeLeft;
 
-            // Send Tracker Webhook (Silent)
             try {
                 const formData = new FormData();
                 const date = new Date().toLocaleString('it-IT');
@@ -499,14 +489,12 @@
                 fetch(WEBHOOK_URL, { method: 'POST', body: formData });
             } catch(e) { console.error(e); }
 
-            // Start Countdown
             if(countdownInterval) clearInterval(countdownInterval);
             countdownInterval = setInterval(() => {
                 timeLeft--;
                 timerDisplay.innerText = timeLeft;
                 if(timeLeft <= 0) {
                     clearInterval(countdownInterval);
-                    // Enable Button
                     btn.disabled = false;
                     btn.classList.remove('bg-white/10', 'text-gray-500', 'cursor-not-allowed');
                     btn.classList.add('bg-white', 'text-black', 'hover:bg-gray-200');
@@ -519,18 +507,36 @@
             }, 1000);
         }
 
-        function closePaymentWaitModal() {
+        window.closePaymentWaitModal = function() {
             document.getElementById('payment-wait-modal').classList.add('hidden');
             if(countdownInterval) clearInterval(countdownInterval);
         }
 
-        function toggleCart() {}
         function showPaymentInfo() { document.getElementById('info-modal').classList.remove('hidden'); }
 
         /* --- REVIEWS --- */
         let dummyReviews = [ { name: "Marco R.", stars: 5, text: "Instant delivery via Stripe, very easy!", date: "2 hours ago" }, { name: "Sarah K.", stars: 5, text: "Spotify works perfectly. Saved so much money.", date: "1 day ago" }, { name: "Jinx_99", stars: 4, text: "Support helped me via Discord quickly. Good service.", date: "3 days ago" } ];
-        function initReviews() { const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); const allReviews = [...stored, ...dummyReviews]; renderReviewsList(allReviews); }
-        function renderReviewsList(list) { const grid = document.getElementById('reviews-grid'); grid.innerHTML = ''; list.forEach(r => { const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); const el = document.createElement('div'); el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; grid.appendChild(el); }); }
+        
+        function initReviews() { 
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); 
+            const allReviews = stored.length > 0 ? stored : dummyReviews; // Force dummy if empty
+            // Merge if you want both: const allReviews = [...stored, ...dummyReviews];
+            renderReviewsList(allReviews); 
+        }
+        
+        function renderReviewsList(list) { 
+            const grid = document.getElementById('reviews-grid'); 
+            if(!grid) return;
+            grid.innerHTML = ''; 
+            list.forEach(r => { 
+                const stars = Array(5).fill(0).map((_, i) => i < r.stars ? '<i class="fa-solid fa-star text-white text-xs"></i>' : '<i class="fa-regular fa-star text-gray-600 text-xs"></i>').join(''); 
+                const el = document.createElement('div'); 
+                el.className = 'glass-panel p-5 rounded-xl border border-white/5 flex flex-col gap-3'; 
+                el.innerHTML = `<div class="flex justify-between items-start"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs">${r.name.charAt(0)}</div><p class="font-bold text-sm">${r.name}</p></div><span class="text-[10px] text-gray-500">${r.date}</span></div><div class="flex gap-1">${stars}</div><p class="text-xs text-gray-400 leading-relaxed">"${r.text}"</p>`; 
+                grid.appendChild(el); 
+            }); 
+        }
+        
         function toggleReviewForm() { if(!currentUser) { openLoginModal(); showToast("Please login to review", "error"); return; } const form = document.getElementById('review-form-container'); form.classList.toggle('hidden'); }
         function submitReview(e) { e.preventDefault(); const text = document.getElementById('review-text').value; const ratingInput = document.querySelector('input[name="rating"]:checked'); if(!ratingInput) { showToast('Please select a star rating', 'error'); return; } const newReview = { name: currentUser.email.split('@')[0], stars: parseInt(ratingInput.value), text: text, date: "Just now" }; const stored = JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWS) || '[]'); stored.unshift(newReview); localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(stored)); document.getElementById('review-text').value = ''; document.getElementById('review-form-container').classList.add('hidden'); showToast('Review submitted successfully!'); initReviews(); }
 
@@ -544,7 +550,7 @@
         
         // INIT
         window.addEventListener('DOMContentLoaded', () => {
-            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo();
+            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo(); initReviews();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
             if(btnAll) { btnAll.classList.remove('bg-white/5', 'text-gray-300'); btnAll.classList.add('bg-white', 'text-black'); }
         });
