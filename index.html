@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexora | Digital Goods</title>
+    <title>Krytex | Digital Goods</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -274,7 +274,7 @@
     </div>
 
     <script>
-        /* --- CONFIGURAZIONE FIREBASE --- */
+        /* --- CONFIGURAZIONE FIREBASE (DATI REALI) --- */
         const firebaseConfig = {
             apiKey: "AIzaSyA1hVPeQS7SNzhCYL4yFR4eEbow6njw5wE",
             authDomain: "krytex-b0f40.firebaseapp.com",
@@ -286,8 +286,9 @@
         };
 
         // Inizializzazione Firebase
-        firebase.initializeApp(firebaseConfig);
-        const analytics = firebase.analytics ? firebase.analytics() : null;
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const analytics = firebase.analytics();
 
         /* --- UTILS --- */
         function showToast(message, type = 'success') {
@@ -349,10 +350,10 @@
         ];
 
         /* --- FIREBASE AUTHENTICATION --- */
-        // Osserva i cambiamenti di stato (Login/Logout automatico e persistente)
+        // Osserva i cambiamenti di stato
         firebase.auth().onAuthStateChanged((user) => {
             if (user) {
-                currentUser = user; // Salva l'oggetto user di Firebase
+                currentUser = user; 
                 updateAuthUI();
             } else {
                 currentUser = null;
@@ -374,12 +375,15 @@
             if (authMode === 'register') {
                 firebase.auth().createUserWithEmailAndPassword(email, pass)
                     .then((userCredential) => {
-                        showToast('Welcome to Nexora!');
+                        showToast('Welcome to Krytex!');
                         closeAuthModal();
                         btn.innerHTML = 'Register Now';
                     })
                     .catch((error) => {
-                        errorEl.innerText = error.message;
+                        let msg = error.message;
+                        if(error.code === 'auth/email-already-in-use') msg = "Email already registered.";
+                        if(error.code === 'auth/weak-password') msg = "Password too weak (min 6 chars).";
+                        errorEl.innerText = msg;
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Register Now';
                     });
@@ -391,7 +395,9 @@
                         btn.innerHTML = 'Sign In';
                     })
                     .catch((error) => {
-                        errorEl.innerText = "Invalid email or password.";
+                        let msg = "Invalid email or password.";
+                        if(error.code === 'auth/user-not-found') msg = "User not found.";
+                        errorEl.innerText = msg;
                         errorEl.classList.remove('hidden');
                         btn.innerHTML = 'Sign In';
                     });
@@ -402,8 +408,6 @@
             firebase.auth().signOut().then(() => {
                 document.getElementById('settings-modal').classList.add('hidden');
                 showToast('Logged out successfully.');
-            }).catch((error) => {
-                console.error(error);
             });
         }
 
@@ -411,7 +415,6 @@
             const container = document.getElementById('auth-container');
             if (currentUser) {
                 const initial = currentUser.email.charAt(0).toUpperCase();
-                // Usa l'email di Firebase
                 const displayEmail = currentUser.email;
                 const displayName = displayEmail.split('@')[0];
 
@@ -540,7 +543,7 @@
         
         // INIT
         window.addEventListener('DOMContentLoaded', () => {
-            resize(); initParticles(); animate(); renderProducts(); initAuth(); initReviews(); showPaymentInfo();
+            resize(); initParticles(); animate(); renderProducts(); showPaymentInfo();
             const btnAll = document.querySelector('button[onclick="filterProducts(\'all\')"]');
             if(btnAll) { btnAll.classList.remove('bg-white/5', 'text-gray-300'); btnAll.classList.add('bg-white', 'text-black'); }
         });
