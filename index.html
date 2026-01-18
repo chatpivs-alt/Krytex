@@ -322,7 +322,20 @@
                         </div>
                     </div>
                     <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide">Email</label><div class="relative"><i class="fa-regular fa-envelope absolute left-3 top-3 text-gray-500"></i><input type="email" id="auth-email" required placeholder="user@example.com" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
-                    <div><label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide" data-key="auth_password">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i><input type="password" id="auth-pass" required placeholder="••••••••" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm"></div></div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wide" data-key="auth_password">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3 top-3 text-gray-500"></i>
+                            <input type="password" id="auth-pass" required placeholder="••••••••" class="input-elite w-full pl-10 pr-4 py-2.5 rounded-lg text-sm">
+                        </div>
+                    </div>
+
+                    <div class="text-right mt-1">
+                        <a href="#" onclick="forgotPasswordAction(); return false;" class="text-xs text-gray-400 hover:text-white transition underline">
+                            Reimpostazione password
+                        </a>
+                    </div>
+
                     <button type="submit" class="btn-elite w-full bg-white hover:bg-gray-200 text-black font-bold py-3 rounded-lg transition-colors mt-6"><span id="auth-btn-text" data-key="auth_signin">Sign In</span></button>
                 </form>
                 
@@ -390,13 +403,6 @@
                                         <label for="toggle-news" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
-                                    <span class="text-sm text-gray-300" data-key="set_privacy">Privacy Mode</span>
-                                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
-                                        <input type="checkbox" name="toggle" id="toggle-privacy" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600"/>
-                                        <label for="toggle-privacy" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer"></label>
-                                    </div>
-                                </div>
                             </div>
 
                             <div class="flex gap-2">
@@ -418,8 +424,26 @@
                             </div>
 
                             <hr class="border-white/5 my-4">
-                            <h3 class="text-lg font-bold text-white mb-2" data-key="set_security">Security</h3>
-                            <button onclick="resetPassword()" class="w-full px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-bold transition" data-key="set_change_pass">Change Password</button>
+                            
+                            <div class="mt-4">
+                                <h3 class="text-sm font-bold text-white mb-3" data-key="set_security">Security & Password</h3>
+                                <form onsubmit="handlePasswordChange(event)" class="space-y-3 p-4 bg-white/5 rounded-xl border border-white/5">
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-400 mb-1">Password attuale</label>
+                                        <input type="password" id="old-pass" class="input-elite w-full px-3 py-2 rounded-lg text-sm bg-black/20" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-400 mb-1">Nuova password</label>
+                                        <input type="password" id="new-pass" class="input-elite w-full px-3 py-2 rounded-lg text-sm bg-black/20" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-400 mb-1">Conferma nuova password</label>
+                                        <input type="password" id="confirm-pass" class="input-elite w-full px-3 py-2 rounded-lg text-sm bg-black/20" required>
+                                    </div>
+                                    <button type="submit" class="w-full py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-lg text-sm font-bold transition">Aggiorna password</button>
+                                </form>
+                            </div>
+
                         </div>
                     </div>
 
@@ -523,8 +547,7 @@
                 set_email_notif: "Email Notifications",
                 set_newsletter: "Newsletter",
                 set_privacy: "Privacy Mode",
-                set_security: "Security",
-                set_change_pass: "Change Password",
+                set_security: "Security & Password",
                 set_orders_title: "Order History",
                 no_orders: "No orders found.",
                 set_trending: "Trending Colors",
@@ -591,8 +614,7 @@
                 set_email_notif: "Notifiche Email",
                 set_newsletter: "Newsletter",
                 set_privacy: "Modalità Privacy",
-                set_security: "Sicurezza",
-                set_change_pass: "Cambia Password",
+                set_security: "Sicurezza e Password",
                 set_orders_title: "Storico Ordini",
                 no_orders: "Nessun ordine trovato.",
                 set_trending: "Colori di Tendenza",
@@ -659,8 +681,7 @@
                 set_email_notif: "Notificaciones Email",
                 set_newsletter: "Boletín",
                 set_privacy: "Modo Privacidad",
-                set_security: "Seguridad",
-                set_change_pass: "Cambiar Contraseña",
+                set_security: "Seguridad y Contraseña",
                 set_orders_title: "Historial de Pedidos",
                 no_orders: "No se encontraron pedidos.",
                 set_trending: "Colores Tendencia",
@@ -820,7 +841,7 @@
             const pass = document.getElementById('auth-pass').value;
             const username = document.getElementById('auth-username').value;
             const errorEl = document.getElementById('auth-error');
-            const btn = e.target.querySelector('button');
+            const btn = e.target.querySelector('button[type="submit"]');
             errorEl.classList.add('hidden');
             btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
 
@@ -898,16 +919,50 @@
             if(event && event.target.classList.contains('theme-dot')) event.target.classList.add('active');
         }
 
-        function resetPassword() {
-            if(currentUser && currentUser.email) {
-                auth.sendPasswordResetEmail(currentUser.email)
-                    .then(() => {
-                        showToast('Password reset email sent!', 'success');
-                    })
-                    .catch((error) => {
-                        showToast(error.message, 'error');
-                    });
+        /* --- PASSWORD RESET LOGIC --- */
+        function forgotPasswordAction() {
+            const email = document.getElementById('auth-email').value;
+            if(!email) {
+                showToast("Inserisci prima la tua email nel campo sopra!", "error");
+                return;
             }
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    showToast('Email di reset inviata a ' + email, 'success');
+                })
+                .catch((error) => {
+                    showToast(error.message, 'error');
+                });
+        }
+
+        function handlePasswordChange(e) {
+            e.preventDefault();
+            const oldPass = document.getElementById('old-pass').value;
+            const newPass = document.getElementById('new-pass').value;
+            const confirmPass = document.getElementById('confirm-pass').value;
+
+            if (newPass !== confirmPass) {
+                showToast("Le nuove password non coincidono.", "error");
+                return;
+            }
+            if (!currentUser) return;
+
+            const credential = firebase.auth.EmailAuthProvider.credential(currentUser.email, oldPass);
+
+            // Re-authenticate user first
+            currentUser.reauthenticateWithCredential(credential).then(() => {
+                // User re-authenticated, update password
+                currentUser.updatePassword(newPass).then(() => {
+                    showToast("Password aggiornata con successo!", "success");
+                    document.getElementById('old-pass').value = '';
+                    document.getElementById('new-pass').value = '';
+                    document.getElementById('confirm-pass').value = '';
+                }).catch((error) => {
+                    showToast("Errore aggiornamento: " + error.message, "error");
+                });
+            }).catch((error) => {
+                showToast("Password attuale non corretta.", "error");
+            });
         }
 
         /* --- ORDERS HISTORY LOGIC --- */
